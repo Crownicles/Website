@@ -7,7 +7,7 @@ const DISCORD = "https://discord.com/api/v10";
 const SESSION_COOKIE = "retro_session";
 const STATE_COOKIE = "retro_state";
 const SESSION_SECONDS = 24 * 60 * 60;
-const STATE_SECONDS = 10 * 60;
+const STATE_SECONDS = 60 * 60;
 const PAGES = {
 	fr: "/retro/",
 	en: "/en/retro/"
@@ -61,7 +61,7 @@ async function login(url, env) {
 	return redirect(authorize.toString(), [cookie(STATE_COOKIE, state, STATE_SECONDS)]);
 }
 
-/** Who signed in. The Discord token is only used here, and never kept. */
+/** Who signed in. Its errors name the step refused and the status of Discord: a 401 on the code means a wrong client secret. The Discord token is only used here, and never kept. */
 async function identify(code, url, env) {
 	const answer = await fetch(`${DISCORD}/oauth2/token`, {
 		method: "POST",
@@ -75,12 +75,12 @@ async function identify(code, url, env) {
 		})
 	});
 	if (!answer.ok) {
-		throw new Error(`Discord refused the code: HTTP ${answer.status}`);
+		throw new Error(`code-${answer.status}`);
 	}
 	const { access_token: token } = await answer.json();
 	const user = await fetch(`${DISCORD}/users/@me`, { headers: { Authorization: `Bearer ${token}` } });
 	if (!user.ok) {
-		throw new Error(`Discord did not tell who signed in: HTTP ${user.status}`);
+		throw new Error(`user-${user.status}`);
 	}
 	return user.json();
 }
@@ -91,7 +91,7 @@ async function callback(request, url, env) {
 	const forgetState = cookie(STATE_COOKIE, "", 0);
 	const code = url.searchParams.get("code");
 	if (!state || state.until < Date.now() || state.nonce !== url.searchParams.get("state") || !code) {
-		return redirect(`${page}?error=login`, [forgetState]);
+		return redirect(`${page}?error=state`, [forgetState]);
 	}
 	try {
 		const user = await identify(code, url, env);
@@ -104,8 +104,8 @@ async function callback(request, url, env) {
 		return redirect(page, [forgetState, cookie(SESSION_COOKIE, session, SESSION_SECONDS)]);
 	}
 	catch (error) {
-		console.error(error.message);
-		return redirect(`${page}?error=login`, [forgetState]);
+		console.error("Signing in failed", error.message);
+		return redirect(`${page}?error=${encodeURIComponent(error.message)}`, [forgetState]);
 	}
 }
 

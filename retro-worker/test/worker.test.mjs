@@ -103,9 +103,18 @@ test("a callback this browser did not ask for opens nothing", async () => {
 		await call("/callback?code=abc&state=undefined"),
 		await call("/callback?error=access_denied", cookieOf(login, "retro_state"))
 	]) {
-		assert.equal(response.headers.get("Location"), "/retro/?error=login");
+		assert.equal(response.headers.get("Location"), "/retro/?error=state");
 		assert.equal(cookieOf(response, "retro_session"), undefined);
 	}
+});
+
+test("a refusal from Discord says which step failed", async () => {
+	globalThis.fetch = async () => new Response(null, { status: 401 });
+	const login = await call("/login");
+	const { searchParams } = new URL(login.headers.get("Location"));
+	const response = await call(`/callback?code=abc&state=${searchParams.get("state")}`, cookieOf(login, "retro_state"));
+	assert.equal(response.headers.get("Location"), "/retro/?error=code-401");
+	assert.equal(cookieOf(response, "retro_session"), undefined);
 });
 
 test("a session cannot stand in for a login state", async () => {
