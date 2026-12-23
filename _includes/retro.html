@@ -9,12 +9,12 @@
     <p class="retro__notice" data-retro-notice role="status" hidden></p>
     <div class="buttons retro__actions" data-retro-actions>
       <a class="btn" href="/api/retro/login?lang={{ lang }}" data-retro-login>{{ r.login }}</a>
-      <button class="btn retro__secondary" type="button" data-retro-demo>{{ r.demo }}</button>
     </div>
     <p class="retro__privacy">{{ r.privacy }}</p>
     <noscript><p>{{ r.noscript }}</p></noscript>
   </div>
 </section>
+<section class="retro-explorer wrap" data-retro-explorer hidden></section>
 <section class="retro__discover wrap">
   <h2>{{ r.discover_title }}</h2>
   <p>{{ r.discover_text }}</p>
@@ -23,11 +23,11 @@
     <a class="btn retro__secondary" href="{{ site.bot_invite_url }}" rel="noopener" target="_blank">{{ r.add_bot }}</a>
   </div>
 </section>
-<dialog class="story" data-story aria-label="{{ r.title }}">
-  <div class="story__bars" data-story-bars aria-hidden="true"></div>
-  <button class="story__close" type="button" data-story-close aria-label="{{ r.close }}">×</button>
-  <div class="story__slide" data-story-slide aria-live="polite"></div>
-  <div class="story__nav">
+<dialog class="retro-story" data-story aria-label="{{ r.title }}">
+  <div class="retro-story__bars" data-story-bars aria-hidden="true"></div>
+  <button class="retro-story__close" type="button" data-story-close aria-label="{{ r.close }}">×</button>
+  <div class="retro-story__slide" data-story-slide aria-live="polite"></div>
+  <div class="retro-story__nav">
     <button type="button" data-story-previous>{{ r.previous }}</button>
     <button type="button" data-story-next>{{ r.next }}</button>
   </div>

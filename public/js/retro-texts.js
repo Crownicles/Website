@@ -11,7 +11,6 @@ export const TEXTS = {
 			network: "Les archives du royaume ne répondent pas. Réessayez dans quelques minutes.",
 			empty: name => `${name}, aucune aventure en 2026 n'est liée à ce compte Discord.`
 		},
-		open: "Voir ma rétrospective",
 		logout: "Me déconnecter",
 		demoName: "Aventurier d'exemple",
 		top: percent => `Top ${percent} % des joueurs actifs`,
@@ -98,6 +97,28 @@ export const TEXTS = {
 				newcomer: "Graine de légende"
 			}
 		},
+		explorer: {
+			title: name => `${name}, votre année 2026`,
+			share: "Partager",
+			replay: "Revoir la story",
+			login: "Voir la mienne avec Discord",
+			leave: "Explorer les graphiques",
+			evolution: "Au fil de l'année",
+			hint: "Choisissez un mois pour voir ses jours.",
+			wholeYear: "Toute l'année",
+			total: "Total",
+			metrics: { adventures: "Aventures", points: "Points", money: "Argent", travels: "Trajets", fights: "Victoires" },
+			calendar: "Jour après jour",
+			calendarHint: "Plus la couleur est vive, plus vous avez vécu d'aventures.",
+			adventures: (n, text) => n > 1 ? `${text} aventures` : `${text} aventure`,
+			hours: "Vos heures d'aventure",
+			hoursHint: "Grands événements vécus selon l'heure de Paris.",
+			eventsAt: (n, text) => n > 1 ? `${text} événements` : `${text} événement`,
+			favourites: "Vos favoris",
+			lists: { places: "Lieux", monsters: "Boss vaincus", attacks: "Attaques" },
+			exploits: "Vos exploits",
+			figures: "Et aussi"
+		},
 		share: {
 			heading: "Rétrospective 2026",
 			level: (level, name) => `${name} · niveau ${level}`,
@@ -139,7 +160,6 @@ export const TEXTS = {
 			network: "The archives of the kingdom are not answering. Try again in a few minutes.",
 			empty: name => `${name}, no 2026 adventure is linked to this Discord account.`
 		},
-		open: "See my retrospective",
 		logout: "Sign out",
 		demoName: "Example adventurer",
 		top: percent => `Top ${percent}% of active players`,
@@ -225,6 +245,28 @@ export const TEXTS = {
 				days: "Pillar of the Realm",
 				newcomer: "Legend in the Making"
 			}
+		},
+		explorer: {
+			title: name => `${name}, your 2026`,
+			share: "Share",
+			replay: "Watch the story again",
+			login: "See mine with Discord",
+			leave: "Explore the graphs",
+			evolution: "Through the year",
+			hint: "Pick a month to see its days.",
+			wholeYear: "Whole year",
+			total: "Total",
+			metrics: { adventures: "Adventures", points: "Points", money: "Money", travels: "Journeys", fights: "Victories" },
+			calendar: "Day after day",
+			calendarHint: "The stronger the colour, the more adventures you had.",
+			adventures: (n, text) => n === 1 ? `${text} adventure` : `${text} adventures`,
+			hours: "Your hours of adventure",
+			hoursHint: "Big events by hour, Paris time.",
+			eventsAt: (n, text) => n === 1 ? `${text} event` : `${text} events`,
+			favourites: "Your favourites",
+			lists: { places: "Places", monsters: "Bosses defeated", attacks: "Attacks" },
+			exploits: "Your feats",
+			figures: "And also"
 		},
 		share: {
 			heading: "2026 in review",

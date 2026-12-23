@@ -34,6 +34,12 @@ const HOUR = `FLOOR(MOD(${PARIS}, 86400) / 3600)`;
 const NOT_PLACES = "33, 1999";
 const ANECDOTES = ["witch", "doNothing", "interactOtherPlayers"];
 
+
+/** What the graphs follow day by day. */
+const DAILY = ["adventures", "points", "money", "travels", "fights"];
+const DAYS_IN_YEAR = 365;
+const FAVOURITES_SHOWN = 8;
+
 const db = await mysql.createConnection({ uri: DATABASE_URL });
 
 async function select(sql, values) {
@@ -46,7 +52,7 @@ const records = new Map();
 function recordOf(playerId) {
 	if (!records.has(playerId)) {
 		records.set(playerId, {
-			days: 0, streak: 0, months: Array(12).fill(0), hour: null,
+			days: 0, streak: 0, months: Array(12).fill(0), hour: null, hours: Array(24).fill(0),
 			events: 0, encounters: 0, anecdotes: {},
 			points: 0, money: 0,
 			travels: 0, places: 0, place: null,
@@ -54,6 +60,8 @@ function recordOf(playerId) {
 			monsters: { total: 0, won: 0, favourite: null },
 			expeditions: 0, deaths: 0, pets: 0, missions: 0, cooked: 0,
 			league: null, gloryRank: null, weekRank: null, winStreak: 0, levels: 0, campaign: 0, home: 0, guard: 0, bestDay: null,
+			daily: Object.fromEntries(DAILY.map(metric => [metric, Array(DAYS_IN_YEAR).fill(0)])),
+			favourites: { places: [], monsters: [], attacks: [] },
 			hunted: [], found: []
 		});
 	}
@@ -71,33 +79,51 @@ function count(table, field, condition = "TRUE") {
 	});
 }
 
+/** One figure per player and day, added to what the day already counts. */
+function perDay(metric, source, value = "COUNT(*)") {
+	return each(`SELECT playerId, ${DAY} AS day, ${value} AS n FROM ${source} GROUP BY playerId, day`, (record, row) => {
+		record.daily[metric][Number(row.day)] += Number(row.n ?? 0);
+	});
+}
+
+function inYear(table, condition = "TRUE") {
+	return `${LOGS}.${table} WHERE ${YEAR} AND ${condition}`;
+}
+
 /** Logs hold the balance after each change: what was earned is the sum of its rises. */
-function earned(table, field) {
-	return each(
-		`SELECT playerId, SUM(GREATEST(change_, 0)) AS n
-		FROM (SELECT playerId, value - LAG(value) OVER (PARTITION BY playerId ORDER BY date) AS change_ FROM ${LOGS}.${table} WHERE ${YEAR}) AS changes
-		GROUP BY playerId`,
-		(record, row) => {
-			record[field] = Number(row.n ?? 0);
-		}
+function earned(metric, table) {
+	return perDay(
+		metric,
+		`(SELECT playerId, date, value - LAG(value) OVER (PARTITION BY playerId ORDER BY date) AS change_ FROM ${inYear(table)}) AS changes`,
+		"SUM(GREATEST(change_, 0))"
 	);
 }
 
-const daysPlayed = new Map();
-await each(`SELECT DISTINCT playerId, ${DAY} AS day FROM ${LOGS}.players_small_events WHERE ${YEAR}
-	UNION SELECT DISTINCT playerId, ${DAY} FROM ${LOGS}.players_possibilities WHERE ${YEAR}`, (record, row) => {
-	const days = daysPlayed.get(record) ?? [];
-	days.push(Number(row.day));
-	daysPlayed.set(record, days);
-});
-daysPlayed.forEach((days, record) => {
+function sum(values) {
+	return values.reduce((total, value) => total + value, 0);
+}
+
+await perDay("adventures", inYear("players_small_events"));
+await perDay("adventures", inYear("players_possibilities"));
+await perDay("travels", inYear("players_travels"));
+await perDay("fights", `(SELECT fightInitiatorId AS playerId, date FROM ${inYear("fights_results", "friendly = 0 AND winner = 1")}) AS wins`);
+await earned("points", "players_score");
+await earned("money", "players_money");
+records.forEach(record => {
+	const { adventures, points, money } = record.daily;
+	const days = adventures.flatMap((n, day) => n > 0 ? [day] : []);
 	record.days = days.length;
 	record.streak = longestStreak(days);
 	days.forEach(day => record.months[monthOf(day)]++);
+	record.points = sum(points);
+	record.money = sum(money);
+	const most = Math.max(...points);
+	record.bestDay = most > 0 ? { day: points.indexOf(most), points: most } : null;
 });
 
-await each(`SELECT playerId, ${HOUR} AS hour, COUNT(*) AS n FROM ${LOGS}.players_possibilities WHERE ${YEAR} GROUP BY playerId, hour ORDER BY n`, (record, row) => {
+await each(`SELECT playerId, ${HOUR} AS hour, COUNT(*) AS n FROM ${inYear("players_possibilities")} GROUP BY playerId, hour ORDER BY n`, (record, row) => {
 	record.hour = Number(row.hour);
+	record.hours[record.hour] = Number(row.n);
 });
 await count("players_possibilities", "events");
 await count("players_small_events", "encounters");
@@ -105,8 +131,6 @@ await each(`SELECT playerId, name, COUNT(*) AS n FROM ${LOGS}.players_small_even
 	WHERE ${YEAR} AND name IN (?) GROUP BY playerId, name`, (record, row) => {
 	record.anecdotes[row.name] = Number(row.n);
 }, [ANECDOTES]);
-await earned("players_score", "points");
-await earned("players_money", "money");
 
 // Rows come from the least to the most frequent: the last one written is the favourite.
 await each(`SELECT playerId, map_links.end AS place, COUNT(*) AS n FROM ${LOGS}.players_travels JOIN ${LOGS}.map_links ON map_links.id = mapLinkId
@@ -114,6 +138,7 @@ await each(`SELECT playerId, map_links.end AS place, COUNT(*) AS n FROM ${LOGS}.
 	record.travels += Number(row.n);
 	record.places++;
 	record.place = { id: String(row.place), count: Number(row.n) };
+	record.favourites.places.unshift(record.place);
 });
 
 const RANKED_FIGHTS = `SELECT id, date, winner, fightInitiatorId AS playerId, 1 AS side FROM ${LOGS}.fights_results WHERE friendly = 0 AND ${YEAR}`;
@@ -126,6 +151,7 @@ await each(`SELECT playerId, name, SUM(used.count) AS n FROM (${RANKED_FIGHTS}) 
 	JOIN ${LOGS}.fights_actions ON fights_actions.id = used.actionId
 	WHERE name NOT IN ('none', 'resting') GROUP BY playerId, name ORDER BY n`, (record, row) => {
 	record.fights.attack = { id: row.name, count: Number(row.n) };
+	record.favourites.attacks.unshift(record.fights.attack);
 });
 await each(`SELECT playerId, monsterId, COUNT(*) AS n, SUM(winner = 1) AS won FROM ${LOGS}.pve_fights_results WHERE ${YEAR}
 	GROUP BY playerId, monsterId ORDER BY won`, (record, row) => {
@@ -134,6 +160,7 @@ await each(`SELECT playerId, monsterId, COUNT(*) AS n, SUM(winner = 1) AS won FR
 	if (Number(row.won) > 0) {
 		record.monsters.favourite = { id: row.monsterId, count: Number(row.won) };
 		record.hunted.push(row.monsterId);
+		record.favourites.monsters.unshift(record.monsters.favourite);
 	}
 });
 
@@ -173,12 +200,6 @@ attacks.forEach((results, record) => {
 	record.winStreak = longestWinStreak(results);
 });
 
-await each(`SELECT playerId, ${DAY} AS day, SUM(GREATEST(change_, 0)) AS n
-	FROM (SELECT playerId, date, value - LAG(value) OVER (PARTITION BY playerId ORDER BY date) AS change_ FROM ${LOGS}.players_score WHERE ${YEAR}) AS changes
-	GROUP BY playerId, day ORDER BY n`, (record, row) => {
-	record.bestDay = { day: Number(row.day), points: Number(row.n ?? 0) };
-});
-
 for (const [category, table] of Object.entries({ weapons: "items_gains_weapon", armors: "items_gains_armor", objects: "items_gains_object" })) {
 	await each(`SELECT DISTINCT playerId, itemId FROM ${LOGS}.${table} WHERE ${YEAR} AND itemId IN (?)`, (record, row) => {
 		record.found.push(`${category}.${row.itemId}`);
@@ -201,8 +222,12 @@ players.forEach(player => {
 	}
 });
 
+active.forEach(({ favourites }) => {
+	Object.values(favourites).forEach(list => list.splice(FAVOURITES_SHOWN));
+});
 rank(active);
 giveExploits(active);
+
 // Keycloak names its tables in capitals or not, depending on how the server was set up.
 const tables = Object.fromEntries((await select("SELECT table_name AS name FROM information_schema.tables WHERE table_schema = ?", [KEYCLOAK]))
 	.map(({ name }) => [name.toLowerCase(), `${KEYCLOAK}.${name}`]));

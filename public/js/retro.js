@@ -1,4 +1,6 @@
 import { TEXTS } from "./retro-texts.js";
+import { element } from "./retro-dom.js";
+import { explorer } from "./retro-explorer.js";
 import {
 	drawCard, loadImage, toFile
 } from "./retro-card.js";
@@ -16,16 +18,9 @@ const TITLE_ART = {
 	fights: "soldier", monsters: "guard", missions: "king", travels: "squire", expeditions: "squire", pets: "lady", cooked: "goodies", days: "king-throne", newcomer: "herald"
 };
 
-/** Builds an element. Texts are always set as text: a name can hold anything. */
-function element(tag, properties = {}, ...children) {
-	const node = Object.assign(document.createElement(tag), properties);
-	node.append(...children.filter(child => child !== null && child !== ""));
-	return node;
-}
-
 function figure(value) {
 	const text = format(value);
-	const node = element("div", { className: "story__figure", textContent: text });
+	const node = element("div", { className: "retro-story__figure", textContent: text });
 	node.toggleAttribute("data-long", text.length > 5);
 	return node;
 }
@@ -39,18 +34,18 @@ function illustration(name) {
 }
 
 function badge(percent) {
-	return percent && percent <= 50 ? element("span", { className: "story__top", textContent: t.top(percent) }) : null;
+	return percent && percent <= 50 ? element("span", { className: "retro-story__top", textContent: t.top(percent) }) : null;
 }
 
 function list(entries) {
-	return element("ul", { className: "story__list" }, ...entries
+	return element("ul", { className: "retro-story__list" }, ...entries
 		.filter(([value]) => value > 0)
 		.map(([value, label]) => element("li", {}, element("b", { textContent: format(value) }), element("span", { textContent: label }))));
 }
 
 function monthsChart(months) {
 	const highest = Math.max(...months);
-	return element("div", { className: "story__months" }, ...months.map((days, index) => {
+	return element("div", { className: "retro-story__months" }, ...months.map((days, index) => {
 		const bar = element("i");
 		bar.style.height = `${80 * days / highest}%`;
 		return element("span", {
@@ -162,7 +157,7 @@ function chapters({ name, retro, names }) {
 			tone: "plum",
 			content: () => [
 				element("h2", { textContent: t.exploits.title }),
-				element("ul", { className: "story__exploits" }, ...exploits.map(({ feat, rarity }) => element("li", {}, element("b", { textContent: feat }), element("span", { textContent: rarity })))),
+				element("ul", { className: "retro-story__exploits" }, ...exploits.map(({ feat, rarity }) => element("li", {}, element("b", { textContent: feat }), element("span", { textContent: rarity })))),
 				illustration("herald")
 			]
 		},
@@ -191,7 +186,7 @@ function sharing({ name, retro, names }) {
 	canvas.setAttribute("role", "img");
 	const status = element("p", { textContent: t.share.asOf(new Date(retro.asOf).toLocaleDateString(t.locale)) });
 	status.setAttribute("role", "status");
-	let format_ = "story";
+	let format_ = "wide";
 	let file = null;
 
 	const draw = async () => {
@@ -221,8 +216,8 @@ function sharing({ name, retro, names }) {
 		status.textContent = t.share.failed;
 	});
 
-	const formats = ["story", "wide"].map(key => {
-		const button = element("button", { className: "pill", type: "button", textContent: t.share[key] });
+	const formats = ["wide", "story"].map(key => {
+		const button = element("button", { className: "retro-pill", type: "button", textContent: t.share[key] });
 		button.setAttribute("aria-pressed", String(key === format_));
 		button.addEventListener("click", () => {
 			format_ = key;
@@ -232,7 +227,7 @@ function sharing({ name, retro, names }) {
 		});
 		return button;
 	});
-	const download = element("button", { className: "pill", type: "button", textContent: t.share.download });
+	const download = element("button", { className: "retro-pill", type: "button", textContent: t.share.download });
 	download.addEventListener("click", () => {
 		if (!file) {
 			return;
@@ -243,7 +238,7 @@ function sharing({ name, retro, names }) {
 		status.textContent = t.share.saved;
 	});
 	const copy = (label, done, content) => {
-		const button = element("button", { className: "pill", type: "button", textContent: label });
+		const button = element("button", { className: "retro-pill", type: "button", textContent: label });
 		button.addEventListener("click", () => content()
 			.then(() => {
 				status.textContent = done;
@@ -258,7 +253,7 @@ function sharing({ name, retro, names }) {
 	const copyLink = copy(t.share.copyLink, t.share.linkCopied, async () => navigator.clipboard.writeText(t.share.link));
 	const sheet = [];
 	if (navigator.canShare?.({ files: [new File([""], "a.png", { type: "image/png" })] })) {
-		const share = element("button", { className: "pill pill--full", type: "button", textContent: t.share.share });
+		const share = element("button", { className: "retro-pill retro-pill--full", type: "button", textContent: t.share.share });
 		share.addEventListener("click", () => {
 			if (file) {
 				navigator.share({ files: [file], text: t.share.message }).catch(() => {
@@ -268,14 +263,14 @@ function sharing({ name, retro, names }) {
 		});
 		sheet.push(share);
 	}
-	const row = element("div", { className: "share__row" });
+	const row = element("div", { className: "retro-share__row" });
 
 	// Instagram takes a picture and a link sticker; Discord takes a pasted picture and its message.
 	const showActions = () => row.replaceChildren(...sheet, ...format_ === "story" ? [download, copyLink] : [...window.ClipboardItem ? [copyImage] : [], copyMessage, download]);
 	showActions();
 	redraw();
-	return element("div", { className: "share" },
-		element("div", { className: "share__row" }, ...formats), canvas,
+	return element("div", { className: "retro-share" },
+		element("div", { className: "retro-share__row" }, ...formats), canvas,
 		row, status);
 }
 
@@ -286,6 +281,7 @@ const slide = story.querySelector("[data-story-slide]");
 const bars = story.querySelector("[data-story-bars]");
 const previous = story.querySelector("[data-story-previous]");
 const next = story.querySelector("[data-story-next]");
+const nextLabel = next.textContent;
 let pages = [];
 let position = 0;
 
@@ -300,11 +296,11 @@ function show(index) {
 	slide.classList.add("enter");
 	bars.replaceChildren(...pages.map((_, i) => element("i", { className: i <= position ? "done" : "" })));
 	previous.style.visibility = position === 0 ? "hidden" : "";
-	next.style.visibility = position === pages.length - 1 ? "hidden" : "";
+	next.textContent = position === pages.length - 1 ? t.explorer.leave : nextLabel;
 }
 
 previous.addEventListener("click", () => show(position - 1));
-next.addEventListener("click", () => show(position + 1));
+next.addEventListener("click", () => position === pages.length - 1 ? story.close() : show(position + 1));
 story.querySelector("[data-story-close]").addEventListener("click", () => story.close());
 story.addEventListener("keydown", event => {
 	const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
@@ -331,43 +327,87 @@ async function loadJson(path) {
 	return response.json();
 }
 
-async function play(name, retro) {
-	const names = await loadJson(`${base}data/retro-names-${lang}.json`);
-	pages = chapters({ name, retro, names });
-	show(0);
+function openStory(index) {
+	show(index);
 	story.showModal();
 	next.focus();
 }
 
-/* ---------- The welcome page ---------- */
+/* ---------- The page: a welcome, then the year to explore ---------- */
 
+const SEEN_KEY = "retro-2026-seen";
 const notice = root.querySelector("[data-retro-notice]");
 const actions = root.querySelector("[data-retro-actions]");
-const demo = root.querySelector("[data-retro-demo]");
+const login = root.querySelector("[data-retro-login]");
+const board = document.querySelector("[data-retro-explorer]");
 
 function tell(text) {
 	notice.textContent = text;
 	notice.hidden = false;
 }
 
-demo.addEventListener("click", () => {
-	avatarSource = null;
-	loadJson(`${base}data/retro-demo.json`)
-		.then(retro => play(t.demoName, retro))
-		.catch(() => tell(t.errors.network));
-});
+function storySeen() {
+	try {
+		return localStorage.getItem(SEEN_KEY) !== null;
+	}
+	catch {
+		return false;
+	}
+}
 
-function logoutButton() {
-	const button = element("button", { className: "btn retro__secondary", type: "button", textContent: t.logout });
-	button.addEventListener("click", async () => {
-		await fetch("/api/retro/logout", { method: "POST" });
-		location.replace(location.pathname);
-	});
+function rememberStory() {
+	try {
+		localStorage.setItem(SEEN_KEY, "1");
+	}
+	catch {
+		// Storage can be blocked: the story simply opens again next time.
+	}
+}
+
+function pill(label, onClick, secondary = true) {
+	const button = element("button", { className: secondary ? "btn retro__secondary" : "btn", type: "button", textContent: label });
+	button.addEventListener("click", onClick);
 	return button;
 }
 
+async function logout() {
+	await fetch("/api/retro/logout", { method: "POST" });
+	location.replace(location.pathname);
+}
+
+/** Shows the year to explore, with the story over it when it is the first time. */
+async function open(name, retro, { withStory, lastAction }) {
+	const names = await loadJson(`${base}data/retro-names-${lang}.json`);
+	pages = chapters({ name, retro, names });
+	board.replaceChildren(explorer({
+		name, retro, names, t, format, dayName,
+		exploits: exploitTexts(retro, names),
+		title: t.title.names[retro.title],
+		actions: [pill(t.explorer.share, () => openStory(pages.length - 1), false), pill(t.explorer.replay, () => openStory(0)), lastAction]
+	}));
+	root.hidden = true;
+	board.hidden = false;
+	scrollTo(0, 0);
+	if (withStory) {
+		openStory(0);
+	}
+}
+
+/** `?demo` shows the page with invented figures, to work on it without an account. */
+async function openDemo() {
+	await open(t.demoName, await loadJson(`${base}data/retro-demo.json`), {
+		withStory: true,
+		lastAction: element("a", { className: "btn retro__secondary", href: login.href, textContent: t.explorer.login })
+	});
+}
+
 async function welcome() {
-	if (new URLSearchParams(location.search).has("error")) {
+	const parameters = new URLSearchParams(location.search);
+	if (parameters.has("demo")) {
+		await openDemo();
+		return;
+	}
+	if (parameters.has("error")) {
 		history.replaceState(null, "", location.pathname);
 		tell(t.errors.login);
 	}
@@ -381,17 +421,13 @@ async function welcome() {
 	const { name, avatar, retro } = await response.json();
 	if (!retro) {
 		tell(t.errors.empty(name));
-		actions.replaceChildren(logoutButton(), demo);
+		actions.replaceChildren(pill(t.logout, logout));
 		return;
 	}
-	const start = () => {
-		avatarSource = avatar ? "/api/retro/avatar" : null;
-		play(name, retro).catch(() => tell(t.errors.network));
-	};
-	const open = element("button", { className: "btn", type: "button", textContent: t.open });
-	open.addEventListener("click", start);
-	actions.replaceChildren(open, logoutButton());
-	start();
+	avatarSource = avatar ? "/api/retro/avatar" : null;
+	const withStory = !storySeen();
+	story.addEventListener("close", rememberStory, { once: true });
+	await open(name, retro, { withStory, lastAction: pill(t.logout, logout) });
 }
 
 welcome().catch(() => tell(t.errors.network));

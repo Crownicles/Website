@@ -23,6 +23,8 @@ Pour ouvrir le site avec l'API sur http://localhost:8787, créer `.dev.vars` ave
 (cd .. && bundle exec jekyll build) && npm run dev
 ```
 
+http://localhost:8787/retro/?demo ouvre la page avec des chiffres inventés, sans compte.
+
 ## Mettre en ligne
 
 1. `npx wrangler login`, puis `npx wrangler kv namespace create RETRO`, et reporter l'identifiant obtenu dans `wrangler.toml`.
