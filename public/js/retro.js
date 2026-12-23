@@ -186,6 +186,13 @@ function sharing({ name, retro, names }) {
 	canvas.setAttribute("role", "img");
 	const status = element("p", { textContent: t.share.asOf(new Date(retro.asOf).toLocaleDateString(t.locale)) });
 	status.setAttribute("role", "status");
+	const stats = cardStats(retro);
+	const feats = exploitTexts(retro, names);
+
+	// Someone who only passed by has no rare feat: what they did takes its place.
+	const shown = feats.length > 0
+		? { exploits: feats, stats }
+		: { exploits: stats.slice(1, 4).map(({ figure: count, label }) => ({ feat: `${count} ${label}`, rarity: "" })), stats: stats.slice(0, 1) };
 	let format_ = "wide";
 	let file = null;
 
@@ -203,8 +210,7 @@ function sharing({ name, retro, names }) {
 			before: t.title.before,
 			title: t.title.names[retro.title],
 			top: retro.top[retro.title] && retro.top[retro.title] <= 50 ? t.top(retro.top[retro.title]) : "",
-			exploits: exploitTexts(retro, names),
-			stats: cardStats(retro),
+			...shown,
 			play: t.share.play,
 			address: t.share.address,
 			images: { logo, art: picture, avatar }

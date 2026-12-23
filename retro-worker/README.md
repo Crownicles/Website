@@ -30,7 +30,7 @@ http://localhost:8787/retro/?demo ouvre la page avec des chiffres inventés, san
 1. `npx wrangler login`, puis `npx wrangler kv namespace create RETRO`, et reporter l'identifiant obtenu dans `wrangler.toml`.
 2. Donner les secrets au Worker : `npx wrangler secret put DISCORD_CLIENT_SECRET` et `npx wrangler secret put RETRO_SECRET` (par exemple le résultat de `openssl rand -hex 32`, à garder pour l'étape 3).
 3. Calculer les chiffres, avec un compte en lecture seule et à une heure creuse : `DATABASE_URL=… RETRO_SECRET=… npm run data`.
-4. Les envoyer : `npx wrangler kv bulk put out/retro.json --binding RETRO --remote`, puis supprimer `out/`. Une fois l'opération terminée, effacer les chiffres avec `npx wrangler kv namespace delete`.
+4. Les envoyer : `npx wrangler kv bulk put out/retro.json --binding RETRO --env="" --remote`, puis supprimer `out/`. Les fiches sont regroupées en 64 paquets pour tenir dans les 1 000 écritures par jour de l'offre gratuite. Une fois l'opération terminée, effacer les chiffres avec `npx wrangler kv namespace delete`.
 5. `npm run deploy`, puis fusionner la branche du site.
 
 Les étapes 3 et 4 peuvent être rejouées : les nouveaux chiffres remplacent les anciens.

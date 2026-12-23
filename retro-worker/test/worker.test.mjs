@@ -3,7 +3,9 @@ import {
 } from "node:test";
 import assert from "node:assert/strict";
 import worker from "../src/index.js";
-import { recordKey, seal } from "../src/crypto.js";
+import {
+	groupOf, recordKey, seal
+} from "../src/crypto.js";
 
 const ORIGIN = "https://crownicles.com";
 const SECRET = "test-secret";
@@ -13,10 +15,10 @@ const realFetch = globalThis.fetch;
 let env;
 
 beforeEach(async () => {
-	const store = new Map([
-		[await recordKey(SECRET, "1"), ALICE],
-		[await recordKey(SECRET, "2"), BOB]
-	]);
+	const [alice, bob] = await Promise.all(["1", "2"].map(id => recordKey(SECRET, id)));
+
+	// Both in each group, as when two players share one: the Worker still has to tell them apart.
+	const store = new Map([alice, bob].map(key => [groupOf(key), { [alice]: ALICE, [bob]: BOB }]));
 	env = {
 		RETRO_SECRET: SECRET, DISCORD_CLIENT_ID: "app", DISCORD_CLIENT_SECRET: "hidden", RETRO: { get: async key => store.get(key) ?? null }
 	};
@@ -50,6 +52,14 @@ test("without signing in, nothing is shown", async () => {
 test("a player only gets their own figures", async () => {
 	assert.deepEqual((await (await call("/me", await sessionFor("1"))).json()).retro, ALICE);
 	assert.deepEqual((await (await call("/me", await sessionFor("2"))).json()).retro, BOB);
+});
+
+test("a player with no figures gets none, whoever shares their group", async () => {
+	const stranger = await call("/me", await sessionFor("3"));
+	assert.equal((await stranger.json()).retro, null);
+	const everybody = { get: async () => ({ someone: BOB }) };
+	const response = await worker.fetch(new Request(`${ORIGIN}/api/retro/me`, { headers: { Cookie: await sessionFor("3") } }), { ...env, RETRO: everybody });
+	assert.equal((await response.json()).retro, null);
 });
 
 test("asking for somebody else in the address changes nothing", async () => {

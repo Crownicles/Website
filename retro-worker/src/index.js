@@ -1,5 +1,5 @@
 import {
-	randomToken, recordKey, seal, unseal
+	groupOf, randomToken, recordKey, seal, unseal
 } from "./crypto.js";
 
 const API = "/api/retro";
@@ -119,7 +119,11 @@ async function me(request, env) {
 	if (!session) {
 		return json({ error: "signedOut" }, 401);
 	}
-	const retro = await env.RETRO.get(await recordKey(env.RETRO_SECRET, session.id), "json");
+	const key = await recordKey(env.RETRO_SECRET, session.id);
+	const group = await env.RETRO.get(groupOf(key), "json");
+
+	// The rest of the group belongs to others: only this one leaves the Worker.
+	const retro = group && Object.hasOwn(group, key) ? group[key] : null;
 	return json({
 		name: session.name, avatar: Boolean(session.avatar), retro
 	});

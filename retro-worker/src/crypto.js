@@ -27,6 +27,11 @@ export function recordKey(secret, discordId) {
 	return hmac(secret, `record:${discordId}`);
 }
 
+/** Where a record is stored: 64 groups, since the free plan of Cloudflare counts 1,000 writes a day. */
+export function groupOf(key) {
+	return `group:${key[0]}`;
+}
+
 /** A value the browser can carry but not change. */
 export async function seal(secret, value) {
 	const body = toBase64Url(encoder.encode(JSON.stringify(value)));

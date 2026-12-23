@@ -9,7 +9,7 @@ import {
 	mkdir, readFile, writeFile
 } from "node:fs/promises";
 import mysql from "mysql2/promise";
-import { recordKey } from "../src/crypto.js";
+import { groupOf, recordKey } from "../src/crypto.js";
 import {
 	cookingGrade, giveExploits, longestStreak, longestWinStreak, monthOf, rank
 } from "../src/retro.js";
@@ -41,6 +41,10 @@ const DAYS_IN_YEAR = 365;
 const FAVOURITES_SHOWN = 8;
 
 const db = await mysql.createConnection({ uri: DATABASE_URL });
+
+// The server refuses any write from this session, and stops a query that would weigh on the game.
+await db.query("SET SESSION TRANSACTION READ ONLY");
+await db.query("SET SESSION max_statement_time = 60");
 
 async function select(sql, values) {
 	const [rows] = await db.query(sql, values);
@@ -105,7 +109,7 @@ function sum(values) {
 
 await perDay("adventures", inYear("players_small_events"));
 await perDay("adventures", inYear("players_possibilities"));
-await perDay("travels", inYear("players_travels"));
+await perDay("travels", inYear("players_travels", `mapLinkId NOT IN (SELECT id FROM ${LOGS}.map_links WHERE map_links.end IN (${NOT_PLACES}))`));
 await perDay("fights", `(SELECT fightInitiatorId AS playerId, date FROM ${inYear("fights_results", "friendly = 0 AND winner = 1")}) AS wins`);
 await earned("points", "players_score");
 await earned("money", "players_money");
@@ -244,20 +248,20 @@ function withoutWorkings({ hunted, found, ...record }) {
 const owners = new Map([...claimed, ...linked].map(({ discordId, keycloakId }) => [discordId, keycloakId]));
 const playersByAccount = new Map(players.map(player => [player.keycloakId, player]));
 const asOf = new Date().toISOString().slice(0, 10);
-const entries = [];
+const groups = {};
+let written = 0;
 for (const [discordId, keycloakId] of owners) {
 	const player = playersByAccount.get(keycloakId);
 	const record = player && records.get(player.playerId);
 	if (record?.days) {
-		entries.push({
-			key: await recordKey(RETRO_SECRET, discordId),
-			value: JSON.stringify({
-				...withoutWorkings(record), level: player.level, class: player.class, asOf
-			})
-		});
+		const key = await recordKey(RETRO_SECRET, discordId);
+		(groups[groupOf(key)] ??= {})[key] = {
+			...withoutWorkings(record), level: player.level, class: player.class, asOf
+		};
+		written++;
 	}
 }
 
 await mkdir(new URL("../out/", import.meta.url), { recursive: true });
-await writeFile(new URL("../out/retro.json", import.meta.url), JSON.stringify(entries));
-console.log(`${entries.length} retrospectives written to out/retro.json`);
+await writeFile(new URL("../out/retro.json", import.meta.url), JSON.stringify(Object.entries(groups).map(([key, group]) => ({ key, value: JSON.stringify(group) }))));
+console.log(`${written} retrospectives written to out/retro.json`);
