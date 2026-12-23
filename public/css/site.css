@@ -372,6 +372,76 @@ a {
 	text-align: center;
 }
 
+/* The year in review, announced under the play buttons in the donation banner's colours. */
+.retro-banner {
+	display: flex;
+	gap: 20px;
+	align-items: center;
+	max-width: 780px;
+	margin: 48px auto 0;
+	padding: 0 24px 0 20px;
+	border-radius: 24px;
+	background: linear-gradient(160deg, #B95E4B, #7E3A2C);
+	color: #fff;
+	text-align: left;
+	text-decoration: none;
+}
+
+.retro-banner__art {
+	flex: none;
+	align-self: flex-end;
+	width: auto;
+	height: 140px;
+	margin-top: -28px;
+	transition: transform 0.3s ease;
+	transform-origin: bottom;
+}
+
+.retro-banner:hover .retro-banner__art {
+	transform: scale(1.05);
+}
+
+.retro-banner__text {
+	flex: 1;
+	padding: 20px 0;
+	font-size: 15px;
+	line-height: 1.45;
+}
+
+.retro-banner__text strong {
+	display: block;
+	margin-bottom: 4px;
+	font-size: 21px;
+	font-weight: 800;
+	line-height: 1.15;
+	letter-spacing: -0.03em;
+}
+
+.retro-banner .btn {
+	flex: none;
+}
+
+@media (max-width: 700px) {
+	.retro-banner {
+		flex-wrap: wrap;
+		gap: 0 14px;
+		padding: 0 18px 18px 14px;
+	}
+
+	.retro-banner__art {
+		height: 120px;
+	}
+
+	.retro-banner__text {
+		padding: 16px 0;
+		font-size: 14px;
+	}
+
+	.retro-banner .btn {
+		width: 100%;
+	}
+}
+
 .block {
 	padding: 72px 0 0;
 	text-align: center;
