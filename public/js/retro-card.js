@@ -3,6 +3,9 @@ const CLAY = "#A44F3D";
 const GOLD = "#F0C878";
 const WHITE = "#FFFFFF";
 
+/** The empty space between a text and the character. */
+const ART_MARGIN = 24;
+
 function font(weight, size) {
 	return `${weight} ${size}px Inter, sans-serif`;
 }
@@ -40,9 +43,12 @@ function drawAvatar(context, avatar, x, y, size) {
 	context.restore();
 }
 
-function drawArt(context, art, { right, bottom, height }) {
-	const width = art.width * height / art.height;
-	context.drawImage(art, right - width, bottom - height, width, height);
+/** Draws the character, and tells where it starts: no text may go further beside it. */
+function drawArt(context, art, { right, bottom, height, maxWidth = Infinity }) {
+	const scale = Math.min(height / art.height, maxWidth / art.width);
+	const width = art.width * scale;
+	context.drawImage(art, right - width, bottom - art.height * scale, width, art.height * scale);
+	return right - width;
 }
 
 function drawPlayer(context, { name, level, images }, { x, y, width }) {
@@ -80,9 +86,9 @@ function drawStory(context, card) {
 	drawPlayer(context, card, { x, y: 372, width });
 	write(context, card.before, { x, y: 580, size: 34 });
 	write(context, card.title, { x, y: 696, weight: 800, size: 112, width, color: GOLD });
-	drawArt(context, card.images.art, { right: x + width + 10, bottom: 1500, height: 560 });
-	drawExploits(context, card.exploits, { x, y: 830, width, narrow: 590, step: 150, size: 52 });
-	drawStats(context, card.stats.slice(0, 2), { x, y: 1390, step: 310, size: 66 });
+	const beside = drawArt(context, card.images.art, { right: x + width + 10, bottom: 1500, height: 560, maxWidth: 340 }) - ART_MARGIN - x;
+	drawExploits(context, card.exploits, { x, y: 830, width, narrow: beside, step: 150, size: 52 });
+	drawStats(context, card.stats.slice(0, 2), { x, y: 1390, step: Math.min(310, beside / 2), size: 66 });
 	context.fillStyle = GOLD;
 	context.fillRect(x, 1500, width, 4);
 	write(context, card.play, { x, y: 1580, weight: 600, size: 40 });
@@ -92,14 +98,13 @@ function drawStory(context, card) {
 /** 16:9, which Discord shows whole in a channel. */
 function drawWide(context, card) {
 	const x = 60;
-	const width = 760;
 	context.drawImage(card.images.logo, x, 40, 52, 52);
 	write(context, `Crownicles · ${card.heading}`, { x: x + 68, y: 77, weight: 600, size: 28 });
-	drawArt(context, card.images.art, { right: 1160, bottom: 600, height: 500 });
+	const width = drawArt(context, card.images.art, { right: 1160, bottom: 600, height: 500 }) - ART_MARGIN - x;
 	write(context, `${card.name} · ${card.level}`, { x, y: 146, weight: 600, size: 30, width });
 	write(context, card.title, { x, y: 226, weight: 800, size: 80, width, color: GOLD });
-	drawExploits(context, card.exploits, { x, y: 292, width: 700, step: 78, size: 34 });
-	drawStats(context, card.stats.slice(0, 3), { x, y: 540, step: 230, size: 42 });
+	drawExploits(context, card.exploits, { x, y: 292, width, step: 78, size: 34 });
+	drawStats(context, card.stats.slice(0, 3), { x, y: 540, step: Math.min(230, width / 3), size: 42 });
 	context.fillStyle = GOLD;
 	context.fillRect(0, 600, 1200, 75);
 	write(context, card.play, { x, y: 648, weight: 600, size: 30, color: "#0B0B0C" });
