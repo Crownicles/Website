@@ -69,9 +69,9 @@ fr:
       link: Voir sur GitHub
       url: https://github.com/Crownicles/Crownicles
       art: squire
-    - figure: "990"
-      title: dénouements écrits
-      text: Un même choix peut finir en trésor, en blessure ou en fou rire. À vous de tenter votre chance.
+    - figure: "100+"
+      title: familiers à adopter
+      text: Du plus commun au plus légendaire, ils voyagent avec vous, se battent à vos côtés et boudent si vous les oubliez.
       art: king
   donate:
     eyebrow: Soutenir le projet
@@ -258,9 +258,9 @@ en:
       link: See on GitHub
       url: https://github.com/Crownicles/Crownicles
       art: squire
-    - figure: "990"
-      title: written outcomes
-      text: The same choice can end in treasure, in injury or in laughter. Dare to find out.
+    - figure: "100+"
+      title: pets to adopt
+      text: From the most common to the most legendary, they travel with you, fight by your side and sulk if you forget them.
       art: king
   donate:
     eyebrow: Support the project
