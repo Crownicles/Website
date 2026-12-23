@@ -17,7 +17,7 @@ const art = name => `${base}ressources/art/${name}.webp`;
 
 /** Which illustration goes with a title. */
 const TITLE_ART = {
-	fights: "soldier", monsters: "guard", missions: "king", travels: "squire", expeditions: "squire", pets: "lady", cooked: "goodies", days: "king-throne", newcomer: "herald"
+	fights: "soldier", monsters: "guard", missions: "king", travels: "herald", expeditions: "squire", pets: "lady", cooked: "squire", days: "king-throne", newcomer: "herald"
 };
 
 function figure(value) {

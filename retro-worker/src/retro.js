@@ -130,3 +130,13 @@ export function giveExploits(records) {
 	});
 	return records;
 }
+
+/**
+ * The player of each account. The logs can hold several for one account, all but one of them empty:
+ * the one kept is the one that played.
+ */
+export function activePlayers(players, records) {
+	return new Map(players
+		.filter(({ playerId }) => records.get(playerId)?.days > 0)
+		.map(player => [player.keycloakId, player]));
+}

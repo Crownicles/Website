@@ -11,7 +11,7 @@ import {
 import mysql from "mysql2/promise";
 import { groupOf, recordKey } from "../src/crypto.js";
 import {
-	cookingGrade, giveExploits, longestStreak, longestWinStreak, monthOf, rank
+	activePlayers, cookingGrade, giveExploits, longestStreak, longestWinStreak, monthOf, rank
 } from "../src/retro.js";
 
 const LEGENDARIES = JSON.parse(await readFile(new URL("../src/legendaries.json", import.meta.url), "utf8"));
@@ -246,7 +246,7 @@ function withoutWorkings({ hunted, found, ...record }) {
 
 // One Discord account opens one retrospective. The link proven by a Discord login wins over the attribute.
 const owners = new Map([...claimed, ...linked].map(({ discordId, keycloakId }) => [discordId, keycloakId]));
-const playersByAccount = new Map(players.map(player => [player.keycloakId, player]));
+const playersByAccount = activePlayers(players, records);
 const asOf = new Date().toISOString().slice(0, 10);
 const groups = {};
 let written = 0;

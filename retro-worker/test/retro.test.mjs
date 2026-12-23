@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-	cookingGrade, giveExploits, longestStreak, longestWinStreak, monthOf, rank
+	activePlayers, cookingGrade, giveExploits, longestStreak, longestWinStreak, monthOf, rank
 } from "../src/retro.js";
 
 function player(values) {
@@ -75,4 +75,13 @@ test("win streaks stop at the first loss", () => {
 
 test("cooking ranks change every ten levels, as in the game", () => {
 	assert.deepEqual([0, 1, 10, 11, 20, 21, 91, 150].map(cookingGrade), [0, 0, 0, 1, 1, 2, 9, 9]);
+});
+
+test("an account logged twice keeps the player that played, whichever comes first", () => {
+	const records = new Map([[1, { days: 40 }], [4, { days: 0 }]]);
+	const [played, empty, untouched] = [1, 2, 4].map(playerId => ({ playerId, keycloakId: "a" }));
+	for (const players of [[played, empty], [empty, played], [untouched, played, empty]]) {
+		assert.equal(activePlayers(players, records).get("a"), played);
+	}
+	assert.equal(activePlayers([empty], records).size, 0);
 });
