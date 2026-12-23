@@ -28,25 +28,6 @@
 			// One contributor per page: the number of the last page is the number of contributors.
 			read: async response => Number(/[?&]page=(\d+)>; rel="last"/.exec(response.headers.get("Link") ?? "")?.[1]),
 			format: value => numbers.format(value)
-		},
-		guild: {
-			url: "https://raw.githubusercontent.com/Crownicles/Crownicles/HEAD/Lib/src/constants/GuildConstants.ts",
-			read: async response => Number(/MAX_GUILD_MEMBERS\s*=\s*(\d+)/.exec(await response.text())?.[1]),
-			format: value => numbers.format(value)
-		},
-		guide: {
-			url: "https://guide.crownicles.com/llms.txt",
-
-			// GitBook only answers pages served from crownicles.com.
-			allowedHost: /(^|\.)crownicles\.com$/,
-
-			// The index lists every page under a heading per language.
-			read: async response => {
-				const heading = lang === "fr" ? "## Français" : "## English";
-				const section = (await response.text()).split(/^## /m).find(part => `## ${part}`.startsWith(heading)) ?? "";
-				return section.split("\n").filter(line => line.startsWith("- [")).length;
-			},
-			format: value => roundedDown(value, 10)
 		}
 	};
 
@@ -93,7 +74,7 @@
 	document.querySelectorAll("[data-live-stat]").forEach(node => {
 		const name = node.dataset.liveStat;
 		const source = SOURCES[name];
-		if (!source || (source.allowedHost && !source.allowedHost.test(location.hostname))) {
+		if (!source) {
 			return;
 		}
 		valueOf(name)

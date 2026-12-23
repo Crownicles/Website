@@ -19,6 +19,11 @@ fr:
     discord_name: Discord
   hero:
     title: Un jeu d'aventure médiéval, sur mobile et Discord.
+  retro:
+    url: /retro/
+    title: Votre rétrospective 2026 est arrivée
+    text: Vos voyages, vos exploits et votre titre de l'année, racontés par le héraut du roi.
+    button: Voir la mienne
   demo:
     noscript: Activez JavaScript pour jouer.
     try: Essayez !
@@ -52,11 +57,10 @@ fr:
       text: Une communauté active depuis 2018, qui aide les nouveaux et prépare les prochaines mises à jour.
       link: Rejoindre le serveur
       url: https://discord.gg/WwgBfSg
-      art: herald
-    - figure: "6"
-      stat: guild
-      title: amis par guilde
-      text: Formez une guilde, bâtissez votre domaine et affrontez les autres dans l'arène.
+      art: lady
+    - figure: "160 000+"
+      title: voyages en 2026
+      text: "Les routes du royaume n'ont pas désempli cette année : 55 lieux à parcourir et trois îles à explorer."
       art: guard
     - figure: "61"
       stat: contributors
@@ -65,12 +69,9 @@ fr:
       link: Voir sur GitHub
       url: https://github.com/Crownicles/Crownicles
       art: squire
-    - figure: "30+"
-      stat: guide
-      title: pages de guide
-      text: Classes, familiers, guildes, objets, histoire du royaume… tout est expliqué, en français et en anglais.
-      link: Lire le guide
-      url: https://guide.crownicles.com
+    - figure: "100+"
+      title: familiers à adopter
+      text: Du plus commun au plus légendaire, ils voyagent avec vous, se battent à vos côtés et boudent si vous les oubliez.
       art: king
   donate:
     eyebrow: Soutenir le projet
@@ -207,6 +208,11 @@ en:
     discord_name: Discord
   hero:
     title: A medieval adventure game, on mobile and Discord.
+  retro:
+    url: /en/retro/
+    title: Your 2026 in review is here
+    text: Your journeys, your feats and your title of the year, told by the king's herald.
+    button: See mine
   demo:
     noscript: Enable JavaScript to play.
     try: Try it!
@@ -240,11 +246,10 @@ en:
       text: An active community since 2018, helping newcomers and shaping the next updates.
       link: Join the server
       url: https://discord.gg/WwgBfSg
-      art: herald
-    - figure: "6"
-      stat: guild
-      title: friends per guild
-      text: Found a guild, build your domain and take on the others in the arena.
+      art: lady
+    - figure: "160,000+"
+      title: journeys in 2026
+      text: "The kingdom's roads were never empty this year: 55 places to travel and three islands to explore."
       art: guard
     - figure: "61"
       stat: contributors
@@ -253,12 +258,9 @@ en:
       link: See on GitHub
       url: https://github.com/Crownicles/Crownicles
       art: squire
-    - figure: "30+"
-      stat: guide
-      title: pages of guide
-      text: Classes, pets, guilds, items, the kingdom's lore… everything is explained, in English and French.
-      link: Read the guide
-      url: https://guide.crownicles.com
+    - figure: "100+"
+      title: pets to adopt
+      text: From the most common to the most legendary, they travel with you, fight by your side and sulk if you forget them.
       art: king
   donate:
     eyebrow: Support the project

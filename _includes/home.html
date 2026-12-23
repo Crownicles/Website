@@ -19,6 +19,15 @@
   <div class="wrap">
     <p class="title">{{ t.hero.title }}</p>
     {% include stores.html %}
+    {%- assign herald = site.data.art.herald %}
+    <a class="retro-banner" href="{{ t.retro.url | relative_url }}">
+      <img class="retro-banner__art" src="{{ '/public/ressources/art/herald.webp' | relative_url }}" alt="" width="{{ herald[0] }}" height="{{ herald[1] }}" decoding="async">
+      <span class="retro-banner__text">
+        <strong>{{ t.retro.title }}</strong>
+        <span>{{ t.retro.text }}</span>
+      </span>
+      <span class="btn btn--light">{{ t.retro.button }} →</span>
+    </a>
   </div>
 </section>
 
@@ -125,7 +134,7 @@
     <article class="fact">
       {%- assign art_size = site.data.art[fact.art] %}
       <img class="fact__art" src="{{ '/public/ressources/art/' | append: fact.art | append: '.webp' | relative_url }}" alt="" width="{{ art_size[0] }}" height="{{ art_size[1] }}" loading="lazy" decoding="async">
-      <p class="fact__figure" data-live-stat="{{ fact.stat }}">{{ fact.figure }}</p>
+      <p class="fact__figure"{% if fact.stat %} data-live-stat="{{ fact.stat }}"{% endif %}>{{ fact.figure }}</p>
       <h2 class="fact__title">{{ fact.title }}</h2>
       <p class="fact__text">{{ fact.text }}</p>
       {%- if fact.link %}
