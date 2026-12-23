@@ -10,7 +10,7 @@ DISCORD_CLIENT_ID = "1585261513801728112"
 # Filled by `wrangler kv namespace create RETRO`
 [[kv_namespaces]]
 binding = "RETRO"
-id = "REPLACE_ME"
+id = "e4aaa4d0601d44de8d278ca7f421decd"
 
 # Local: also serves the built site, so page and API share one origin as they do in production
 [env.dev]
