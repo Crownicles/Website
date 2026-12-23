@@ -1,0 +1,105 @@
+{
+	"days": 214,
+	"streak": 47,
+	"months": [
+		22,
+		19,
+		24,
+		16,
+		12,
+		9,
+		14,
+		21,
+		23,
+		20,
+		18,
+		16
+	],
+	"hour": 21,
+	"events": 812,
+	"encounters": 3120,
+	"anecdotes": {
+		"witch": 96,
+		"doNothing": 121,
+		"interactOtherPlayers": 204
+	},
+	"points": 412800,
+	"money": 286400,
+	"travels": 1043,
+	"places": 38,
+	"place": {
+		"id": "10",
+		"count": 88
+	},
+	"fights": {
+		"total": 268,
+		"won": 171,
+		"attack": {
+			"id": "canonAttack",
+			"count": 402
+		}
+	},
+	"monsters": {
+		"total": 74,
+		"won": 66,
+		"favourite": {
+			"id": "whiteWolf",
+			"count": 12
+		}
+	},
+	"expeditions": 132,
+	"deaths": 4,
+	"pets": 3,
+	"missions": 87,
+	"cooked": 41,
+	"compared": 420,
+	"top": {
+		"days": 14,
+		"fights": 6,
+		"travels": 11,
+		"monsters": 9,
+		"missions": 13,
+		"expeditions": 18,
+		"cooked": 21,
+		"pets": 34
+	},
+	"title": "fights",
+	"level": 64,
+	"class": 20,
+	"asOf": "2026-12-23",
+	"league": 9,
+	"gloryRank": null,
+	"weekRank": 8,
+	"winStreak": 14,
+	"levels": 21,
+	"campaign": 34,
+	"home": 4,
+	"guard": 0,
+	"bestDay": {
+		"day": 194,
+		"points": 9840
+	},
+	"cooking": 4,
+	"pet": {
+		"id": "60_male",
+		"name": "Biscotte"
+	},
+	"players": 760,
+	"exploits": [
+		{
+			"id": "week",
+			"value": 8,
+			"holders": 46
+		},
+		{
+			"id": "league",
+			"value": 9,
+			"holders": 58
+		},
+		{
+			"id": "boss",
+			"value": "leviathan",
+			"holders": 86
+		}
+	]
+}

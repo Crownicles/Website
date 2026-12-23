@@ -34,6 +34,7 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - node_modules
+  - retro-worker
   - vendor/bundle/
   - vendor/cache/
   - vendor/gems/

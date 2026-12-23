@@ -2,7 +2,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 {%- assign meta_title = page.title | default: t.meta_title -%}
 {%- assign meta_description = page.description | default: t.meta_description -%}
-{%- assign og_image = '/public/ressources/app/og-image.jpg' | absolute_url -%}
+{%- assign og_image = page.og_image | default: '/public/ressources/app/og-image.jpg' | absolute_url -%}
 <title>{{ meta_title }}</title>
 <meta name="description" content="{{ meta_description }}">
 <meta name="theme-color" content="#F4F4F5" media="(prefers-color-scheme: light)">
@@ -38,8 +38,8 @@
 <meta property="og:title" content="{{ meta_title }}">
 <meta property="og:description" content="{{ meta_description }}">
 <meta property="og:image" content="{{ og_image }}">
-<meta property="og:image:width" content="1024">
-<meta property="og:image:height" content="500">
+<meta property="og:image:width" content="{{ page.og_width | default: 1024 }}">
+<meta property="og:image:height" content="{{ page.og_height | default: 500 }}">
 <meta property="og:image:alt" content="Crownicles">
 <meta name="twitter:title" content="{{ meta_title }}">
 <meta name="twitter:description" content="{{ meta_description }}">

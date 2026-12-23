@@ -1,0 +1,28 @@
+fr:
+  title: Votre année 2026 dans le royaume
+  text: Vos voyages, vos combats, vos exploits et vos pires ennuis, en une minute.
+  login: Se connecter avec Discord
+  demo: Voir un exemple
+  privacy: Discord nous transmet seulement votre pseudo, votre avatar et votre identifiant. Votre rétrospective n'est visible que par vous, sauf si vous partagez l'image.
+  noscript: Activez JavaScript pour voir votre rétrospective.
+  previous: Précédent
+  next: Suivant
+  close: Fermer
+  discover_title: Vous découvrez Crownicles ?
+  discover_text: C'est un jeu d'aventure médiéval gratuit, qui se joue sur Discord. Votre personnage voyage, vous faites les choix.
+  discover: Essayer le jeu
+  add_bot: Ajouter à mon serveur Discord
+en:
+  title: Your 2026 in the kingdom
+  text: Your journeys, your fights, your feats and your worst troubles, in one minute.
+  login: Sign in with Discord
+  demo: See an example
+  privacy: Discord only gives us your name, avatar and ID. Your retrospective is visible to you alone, unless you share the picture.
+  noscript: Turn JavaScript on to see your retrospective.
+  previous: Previous
+  next: Next
+  close: Close
+  discover_title: New to Crownicles?
+  discover_text: It is a free medieval adventure game, played on Discord. Your character travels, you make the choices.
+  discover: Try the game
+  add_bot: Add to my Discord server

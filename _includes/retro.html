@@ -1,0 +1,35 @@
+{%- assign lang = page.lang -%}
+{%- assign r = site.data.retro[lang] -%}
+<link rel="stylesheet" href="{{ '/public/css/retro.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<section class="retro wrap" data-retro data-lang="{{ lang }}" data-base="{{ '/public/' | relative_url }}">
+  <img class="retro__art" src="{{ '/public/ressources/art/herald.webp' | relative_url }}" alt="" width="305" height="520">
+  <div class="retro__intro">
+    <h1>{{ r.title }}</h1>
+    <p>{{ r.text }}</p>
+    <p class="retro__notice" data-retro-notice role="status" hidden></p>
+    <div class="buttons retro__actions" data-retro-actions>
+      <a class="btn" href="/api/retro/login?lang={{ lang }}" data-retro-login>{{ r.login }}</a>
+      <button class="btn retro__secondary" type="button" data-retro-demo>{{ r.demo }}</button>
+    </div>
+    <p class="retro__privacy">{{ r.privacy }}</p>
+    <noscript><p>{{ r.noscript }}</p></noscript>
+  </div>
+</section>
+<section class="retro__discover wrap">
+  <h2>{{ r.discover_title }}</h2>
+  <p>{{ r.discover_text }}</p>
+  <div class="buttons">
+    <a class="btn" href="{{ site.data.i18n[lang].home_url | relative_url }}">{{ r.discover }}</a>
+    <a class="btn retro__secondary" href="{{ site.bot_invite_url }}" rel="noopener" target="_blank">{{ r.add_bot }}</a>
+  </div>
+</section>
+<dialog class="story" data-story aria-label="{{ r.title }}">
+  <div class="story__bars" data-story-bars aria-hidden="true"></div>
+  <button class="story__close" type="button" data-story-close aria-label="{{ r.close }}">×</button>
+  <div class="story__slide" data-story-slide aria-live="polite"></div>
+  <div class="story__nav">
+    <button type="button" data-story-previous>{{ r.previous }}</button>
+    <button type="button" data-story-next>{{ r.next }}</button>
+  </div>
+</dialog>
+<script src="{{ '/public/js/retro.js' | relative_url }}?v={{ site.time | date: '%s' }}" type="module"></script>
