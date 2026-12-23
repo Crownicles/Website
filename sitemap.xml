@@ -80,4 +80,20 @@
       <changefreq>YEARLY</changefreq>
       <priority>0.3</priority>
 </url>
+<url>
+      <loc>https://crownicles.com/retro/</loc>
+      <xhtml:link rel="alternate" hreflang="fr" href="https://crownicles.com/retro/"/>
+      <xhtml:link rel="alternate" hreflang="en" href="https://crownicles.com/en/retro/"/>
+      <lastmod>2026-12-23</lastmod>
+      <changefreq>MONTHLY</changefreq>
+      <priority>0.8</priority>
+</url>
+<url>
+      <loc>https://crownicles.com/en/retro/</loc>
+      <xhtml:link rel="alternate" hreflang="fr" href="https://crownicles.com/retro/"/>
+      <xhtml:link rel="alternate" hreflang="en" href="https://crownicles.com/en/retro/"/>
+      <lastmod>2026-12-23</lastmod>
+      <changefreq>MONTHLY</changefreq>
+      <priority>0.8</priority>
+</url>
 </urlset>

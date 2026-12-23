@@ -1,0 +1,633 @@
+.retro {
+	display: grid;
+	grid-template-columns: auto minmax(0, 560px);
+	align-items: center;
+	justify-content: center;
+	gap: 64px;
+	min-height: calc(100svh - 64px);
+	padding-block: 48px;
+}
+
+.retro__art {
+	width: auto;
+	height: min(520px, 60svh);
+}
+
+.retro h1 {
+	margin: 0 0 16px;
+	font-size: clamp(36px, 6vw, 60px);
+	font-weight: 800;
+	letter-spacing: -0.04em;
+	line-height: 1.04;
+	text-wrap: balance;
+}
+
+.retro p {
+	margin: 0 0 28px;
+	font-size: 18px;
+}
+
+.retro .retro__notice {
+	padding: 14px 18px;
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	background: var(--paper);
+	font-size: 15px;
+}
+
+.retro__actions {
+	justify-content: flex-start;
+}
+
+.retro__secondary {
+	background: transparent;
+	color: var(--ink);
+}
+
+.retro .retro__privacy {
+	margin: 24px 0 0;
+	color: var(--muted);
+	font-size: 13px;
+}
+
+.retro__discover {
+	margin-bottom: 72px;
+	padding-top: 32px;
+	border-top: 1px solid var(--line);
+	text-align: center;
+}
+
+.retro__discover h2 {
+	margin: 0 0 8px;
+	font-size: 26px;
+	letter-spacing: -0.03em;
+}
+
+.retro__discover p {
+	max-width: 560px;
+	margin: 0 auto 20px;
+	font-size: 17px;
+}
+
+[hidden] {
+	display: none !important;
+}
+
+@media (max-width: 720px) {
+	.retro {
+		grid-template-columns: 1fr;
+		gap: 24px;
+		padding-block: 28px;
+	}
+
+	.retro__art {
+		height: 30svh;
+	}
+}
+
+/* ---------- The story: one screen per chapter ---------- */
+
+.retro-story {
+	--back: #0B0B0C;
+	--text: #FFFFFF;
+	width: 100vw;
+	max-width: none;
+	height: 100dvh;
+	max-height: none;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: var(--back);
+	color: var(--text);
+	overflow: hidden;
+}
+
+.retro-story[data-tone="clay"] { --back: #A44F3D; }
+.retro-story[data-tone="gold"] { --back: #D3A350; --text: #0B0B0C; }
+.retro-story[data-tone="forest"] { --back: #24533A; }
+.retro-story[data-tone="plum"] { --back: #45336B; }
+
+.retro-story__bars {
+	position: absolute;
+	z-index: 2;
+	top: max(14px, env(safe-area-inset-top));
+	right: 20px;
+	left: 20px;
+	display: flex;
+	gap: 5px;
+}
+
+.retro-story__bars i {
+	flex: 1;
+	height: 3px;
+	border-radius: 3px;
+	background: currentColor;
+	opacity: 0.3;
+}
+
+.retro-story__bars i.done {
+	opacity: 1;
+}
+
+.retro-story__close {
+	position: absolute;
+	z-index: 3;
+	top: 28px;
+	right: 12px;
+	width: 48px;
+	height: 48px;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: 300 34px/1 "Inter", sans-serif;
+	cursor: pointer;
+}
+
+.retro-story__slide {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	width: min(100%, 620px);
+	height: 100%;
+	margin: 0 auto;
+	padding: 84px 24px 92px;
+	overflow-y: auto;
+}
+
+.retro-story__slide h2 {
+	margin: 0;
+	font-size: clamp(26px, 5vw, 36px);
+	font-weight: 700;
+	letter-spacing: -0.03em;
+	line-height: 1.15;
+	text-wrap: balance;
+}
+
+.retro-story__figure {
+	margin: 6px 0 8px;
+	font-size: clamp(76px, 21vw, 148px);
+	font-weight: 800;
+	letter-spacing: -0.06em;
+	line-height: 1;
+	font-variant-numeric: tabular-nums;
+}
+
+.retro-story__figure[data-long] {
+	font-size: clamp(48px, 13vw, 92px);
+}
+
+.retro-story__slide p {
+	max-width: 34em;
+	margin: 12px 0 0;
+	font-size: clamp(17px, 2.6vw, 20px);
+}
+
+.retro-story__slide > img {
+	align-self: flex-end;
+	width: auto;
+	height: min(30svh, 300px);
+	margin-top: 20px;
+}
+
+.retro-story__top {
+	align-self: flex-start;
+	margin-top: 18px;
+	padding: 7px 14px;
+	border: 1.5px solid currentColor;
+	border-radius: 999px;
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.retro-story__months {
+	display: grid;
+	grid-template-columns: repeat(12, 1fr);
+	align-items: end;
+	gap: 6px;
+	height: 130px;
+	margin-top: 32px;
+}
+
+.retro-story__months span {
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	gap: 6px;
+	height: 100%;
+	font-size: 12px;
+	text-align: center;
+}
+
+.retro-story__months i {
+	min-height: 3px;
+	border-radius: 4px 4px 0 0;
+	background: currentColor;
+	opacity: 0.45;
+}
+
+.retro-story__months .best i {
+	opacity: 1;
+}
+
+.retro-story__list {
+	margin: 26px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.retro-story__list li {
+	display: flex;
+	align-items: baseline;
+	gap: 14px;
+	padding: 11px 0;
+	border-top: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+	font-size: 17px;
+}
+
+.retro-story__list b {
+	min-width: 2.6em;
+	font-size: 26px;
+	font-weight: 800;
+	letter-spacing: -0.03em;
+}
+
+.retro-story__exploits {
+	margin: 28px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.retro-story__exploits li {
+	padding: 18px 0;
+	border-top: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+}
+
+.retro-story__exploits b {
+	display: block;
+	font-size: clamp(22px, 5vw, 30px);
+	font-weight: 800;
+	letter-spacing: -0.03em;
+	line-height: 1.15;
+}
+
+.retro-story__exploits span {
+	display: block;
+	margin-top: 6px;
+	color: #F0C878;
+	font-size: 16px;
+	font-weight: 600;
+}
+
+.retro-story__nav {
+	position: absolute;
+	right: 0;
+	bottom: max(16px, env(safe-area-inset-bottom));
+	left: 0;
+	display: flex;
+	justify-content: space-between;
+	width: min(100%, 620px);
+	margin: 0 auto;
+	padding: 0 24px;
+	pointer-events: none;
+}
+
+.retro-story button.retro-pill,
+.retro-story__nav button {
+	min-height: 48px;
+	padding: 10px 22px;
+	border: 1.5px solid currentColor;
+	border-radius: 999px;
+	background: none;
+	color: inherit;
+	font: 600 15px "Inter", sans-serif;
+	cursor: pointer;
+	pointer-events: auto;
+}
+
+.retro-story button.retro-pill--full,
+.retro-story__nav button:last-child {
+	border-color: var(--text);
+	background: var(--text);
+	color: var(--back);
+}
+
+.retro-story :focus-visible {
+	outline-color: currentColor;
+}
+
+.retro-share {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 16px;
+}
+
+.retro-share canvas {
+	width: auto;
+	max-width: 100%;
+	height: auto;
+	max-height: min(54svh, 620px);
+	border-radius: 14px;
+	object-fit: contain;
+}
+
+.retro-share__row {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 10px;
+}
+
+.retro-story .retro-share [aria-pressed="false"] {
+	border-color: transparent;
+}
+
+.retro-story .retro-share p {
+	margin: 0;
+	font-size: 14px;
+	text-align: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.retro-story__slide.enter > * {
+		animation: retro-story-in 420ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+	}
+
+	.retro-story__slide.enter > :nth-child(2) { animation-delay: 90ms; }
+	.retro-story__slide.enter > :nth-child(3) { animation-delay: 180ms; }
+	.retro-story__slide.enter > :nth-child(n + 4) { animation-delay: 270ms; }
+
+	@keyframes retro-story-in {
+		from {
+			opacity: 0;
+			transform: translateY(18px);
+		}
+	}
+}
+
+/* ---------- The year to explore ---------- */
+
+.retro-explorer {
+	--clay: #B95E4B;
+	padding-block: 40px 64px;
+}
+
+.retro-explorer__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 20px;
+	margin-bottom: 28px;
+}
+
+.retro-explorer__head h1 {
+	margin: 0;
+	font-size: clamp(30px, 5vw, 44px);
+	font-weight: 800;
+	letter-spacing: -0.04em;
+	line-height: 1.08;
+	overflow-wrap: anywhere;
+}
+
+.retro-explorer__head p {
+	margin: 8px 0 0;
+	color: var(--muted);
+	font-size: 17px;
+}
+
+.retro-explorer__head .buttons {
+	justify-content: flex-start;
+}
+
+.retro-explorer__column {
+	display: grid;
+	align-content: start;
+	gap: 16px;
+	min-width: 0;
+}
+
+.retro-explorer__grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 16px;
+}
+
+.retro-sheet {
+	min-width: 0;
+	padding: 24px;
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	background: var(--paper);
+}
+
+.retro-sheet--wide {
+	grid-column: 1 / -1;
+}
+
+.retro-sheet h2 {
+	margin: 0 0 14px;
+	font-size: 21px;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+}
+
+.retro-sheet__readout {
+	min-height: 1.5em;
+	margin: 0 0 14px;
+	font-size: 16px;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+
+.retro-sheet__hint {
+	margin: 12px 0 0;
+	color: var(--muted);
+	font-size: 14px;
+}
+
+.retro-tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-bottom: 18px;
+}
+
+.retro-tab {
+	min-height: 40px;
+	padding: 8px 16px;
+	border: 1px solid var(--line);
+	border-radius: var(--pill);
+	background: transparent;
+	color: var(--ink);
+	font: 600 14px "Inter", sans-serif;
+	cursor: pointer;
+}
+
+.retro-tab[aria-pressed="true"] {
+	border-color: var(--ink);
+	background: var(--ink);
+	color: var(--paper);
+}
+
+.retro-sheet > .retro-tab {
+	margin-top: 14px;
+}
+
+.retro-bars {
+	display: flex;
+	gap: 2px;
+	height: 220px;
+}
+
+.retro-bars__bar {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 0;
+	padding: 0 1px;
+	border: 0;
+	background: none;
+	color: var(--muted);
+	font: inherit;
+	cursor: pointer;
+}
+
+.retro-bars__track {
+	display: flex;
+	flex: 1;
+	align-items: flex-end;
+	border-bottom: 1px solid var(--line);
+}
+
+.retro-bars__track i {
+	width: 100%;
+	min-height: 2px;
+	border-radius: 4px 4px 0 0;
+	background: var(--clay);
+}
+
+.retro-bars:hover .retro-bars__track i {
+	opacity: 0.45;
+}
+
+.retro-bars .retro-bars__bar:hover .retro-bars__track i {
+	opacity: 1;
+}
+
+.retro-bars small {
+	height: 18px;
+	font-size: 12px;
+	white-space: nowrap;
+}
+
+.retro-calendar__scroll {
+	overflow-x: auto;
+}
+
+.retro-calendar {
+	display: grid;
+	grid-auto-flow: column;
+	grid-template-rows: repeat(7, 1fr);
+	grid-auto-columns: minmax(12px, 1fr);
+	gap: 3px;
+	min-width: 790px;
+}
+
+.retro-calendar i {
+	aspect-ratio: 1;
+	border-radius: 3px;
+	background: var(--clay);
+}
+
+.retro-calendar [data-level="0"] { background: var(--line); }
+.retro-calendar [data-level="1"] { opacity: 0.3; }
+.retro-calendar [data-level="2"] { opacity: 0.52; }
+.retro-calendar [data-level="3"] { opacity: 0.76; }
+.retro-calendar i:hover { outline: 2px solid var(--ink); }
+
+.retro-ranking,
+.retro-feats,
+.retro-figures {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.retro-ranking li {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	gap: 4px 12px;
+	padding: 7px 0;
+	font-size: 15px;
+}
+
+.retro-ranking b {
+	font-variant-numeric: tabular-nums;
+}
+
+.retro-ranking i {
+	grid-column: 1 / -1;
+	height: 6px;
+	border-radius: 3px;
+	background: var(--clay);
+}
+
+.retro-feats li {
+	padding: 14px 0;
+	border-top: 1px solid var(--line);
+}
+
+.retro-feats li:first-child {
+	padding-top: 0;
+	border-top: 0;
+}
+
+.retro-feats b {
+	display: block;
+	font-size: 20px;
+	letter-spacing: -0.02em;
+	line-height: 1.25;
+}
+
+.retro-feats span {
+	color: var(--muted);
+}
+
+.retro-figures {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+	column-gap: 40px;
+}
+
+.retro-figures div {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 9px 0;
+	border-top: 1px solid var(--line);
+}
+
+.retro-figures dd {
+	margin: 0;
+	font-size: 18px;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 720px) {
+	.retro-explorer__grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.retro-sheet {
+		padding: 18px;
+	}
+
+	.retro-bars small {
+		font-size: 10.5px;
+	}
+}

@@ -1,0 +1,28 @@
+name = "crownicles-retro"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+workers_dev = false
+routes = [{ pattern = "crownicles.com/api/retro/*", zone_name = "crownicles.com" }]
+
+[vars]
+DISCORD_CLIENT_ID = "1585261513801728112"
+
+# Filled by `wrangler kv namespace create RETRO`
+[[kv_namespaces]]
+binding = "RETRO"
+id = "e4aaa4d0601d44de8d278ca7f421decd"
+
+# Local: also serves the built site, so page and API share one origin as they do in production
+[env.dev]
+workers_dev = false
+routes = []
+
+[env.dev.assets]
+directory = "../_site"
+
+[env.dev.vars]
+DISCORD_CLIENT_ID = "1585261513801728112"
+
+[[env.dev.kv_namespaces]]
+binding = "RETRO"
+id = "local"

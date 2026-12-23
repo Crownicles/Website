@@ -1,0 +1,16 @@
+{
+  "name": "crownicles-retro-worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "dev": "wrangler dev --env dev --port 8787",
+    "deploy": "wrangler deploy --env=\"\"",
+    "names": "node scripts/build-names.mjs",
+    "data": "node scripts/build-data.mjs"
+  },
+  "devDependencies": {
+    "mysql2": "^3.11.0",
+    "wrangler": "^4.0.0"
+  }
+}
