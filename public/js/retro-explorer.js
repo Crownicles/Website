@@ -187,14 +187,16 @@ function feats({ exploits, t }) {
 		: card(t.explorer.exploits, "", element("ul", { className: "retro-feats" }, ...exploits.map(({ feat, rarity }) => element("li", {}, element("b", { textContent: feat }), element("span", { textContent: rarity })))));
 }
 
-function figures({ retro, t, format }) {
+function figures({
+	retro, t, format, wordFor
+}) {
 	const entries = [
 		...["missions", "expeditions", "cooked", "pets", "deaths"].map(key => [retro[key], t.life[key]]),
 		...["witch", "doNothing", "interactOtherPlayers"].map(key => [retro.anecdotes[key] ?? 0, t.events[key]])
 	].filter(([value]) => value > 0);
 	return entries.length === 0
 		? null
-		: card(t.explorer.figures, "retro-sheet--wide", element("dl", { className: "retro-figures" }, ...entries.map(([value, label]) => element("div", {}, element("dt", { textContent: label }), element("dd", { textContent: format(value) })))));
+		: card(t.explorer.figures, "retro-sheet--wide", element("dl", { className: "retro-figures" }, ...entries.map(([value, forms]) => element("div", {}, element("dt", { textContent: wordFor(value, forms) }), element("dd", { textContent: format(value) })))));
 }
 
 /** The year as graphs to explore. */

@@ -5,17 +5,17 @@
   <img class="retro__art" src="{{ '/public/ressources/art/herald.webp' | relative_url }}" alt="" width="305" height="520">
   <div class="retro__intro">
     <h1>{{ r.title }}</h1>
-    <p>{{ r.text }}</p>
+    <p data-retro-text>{{ r.text }}</p>
     <p class="retro__notice" data-retro-notice role="status" hidden></p>
     <div class="buttons retro__actions" data-retro-actions>
       <a class="btn" href="/api/retro/login?lang={{ lang }}" data-retro-login>{{ r.login }}</a>
     </div>
-    <p class="retro__privacy">{{ r.privacy }}</p>
+    <p class="retro__privacy" data-retro-privacy>{{ r.privacy }}</p>
     <noscript><p>{{ r.noscript }}</p></noscript>
   </div>
 </section>
 <section class="retro-explorer wrap" data-retro-explorer hidden></section>
-<section class="retro__discover wrap">
+<section class="retro__discover wrap" data-retro-discover>
   <h2>{{ r.discover_title }}</h2>
   <p>{{ r.discover_text }}</p>
   <div class="buttons">
@@ -32,4 +32,16 @@
     <button type="button" data-story-next>{{ r.next }}</button>
   </div>
 </dialog>
+{%- comment %} The modules retro.js imports get its version too: an old one left in a cache would not work with the new page. {% endcomment %}
+<script type="importmap">
+{
+  "imports": {
+    {%- assign modules = "retro-card,retro-dom,retro-explorer,retro-texts" | split: "," %}
+    {%- for module in modules %}
+    {%- assign path = "/public/js/" | append: module | append: ".js" | relative_url %}
+    "{{ path }}": "{{ path }}?v={{ site.time | date: '%s' }}"{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  }
+}
+</script>
 <script src="{{ '/public/js/retro.js' | relative_url }}?v={{ site.time | date: '%s' }}" type="module"></script>

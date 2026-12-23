@@ -2,14 +2,35 @@
  * Everything the retrospective says. A text with a figure is a function of it.
  * Titles name no gender: the game never asks for it.
  */
+const RULES = {
+	fr: new Intl.PluralRules("fr"), en: new Intl.PluralRules("en")
+};
+const NUMBERS = {
+	fr: new Intl.NumberFormat("fr-FR"), en: new Intl.NumberFormat("en-GB")
+};
+
+/** The form of a word that goes with a number, from [singular, plural]. */
+export function formOf(lang, n, [one, many]) {
+	return RULES[lang].select(n) === "one" ? one : many;
+}
+
+/** A number and its word: "1 fois", "1 200 points". */
+function counted(lang, n, ...forms) {
+	return `${NUMBERS[lang].format(n)} ${formOf(lang, n, forms)}`;
+}
+
 export const TEXTS = {
 	fr: {
 		locale: "fr-FR",
 		months: ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"],
 		errors: {
 			login: "La connexion à Discord n'a pas abouti. Réessayez.",
-			network: "Les archives du royaume ne répondent pas. Réessayez dans quelques minutes.",
-			empty: name => `${name}, aucune aventure en 2026 n'est liée à ce compte Discord.`
+			network: "Les archives du royaume ne répondent pas. Réessayez dans quelques minutes."
+		},
+		empty: {
+			title: name => `${name}, votre légende reste à écrire`,
+			text: "Aucune aventure en 2026 avec ce compte Discord. Le royaume vous attend : Crownicles est un jeu d'aventure médiéval gratuit, où vous faites les choix.",
+			otherAccount: "Vous avez joué avec un autre compte ? Déconnectez-vous, puis changez de compte sur Discord."
 		},
 		logout: "Me déconnecter",
 		demoName: "Aventurier d'exemple",
@@ -27,26 +48,26 @@ export const TEXTS = {
 		events: {
 			before: "Le destin vous a donné rendez-vous",
 			after: "fois",
-			detail: (events, encounters) => `${events} grands événements et ${encounters} petites rencontres.`,
-			witch: "visites à la sorcière",
-			doNothing: "fois où il ne s'est rien passé",
-			interactOtherPlayers: "aventuriers croisés en chemin"
+			detail: (events, encounters) => `${counted("fr", events, "grand événement", "grands événements")} et ${counted("fr", encounters, "petite rencontre", "petites rencontres")}.`,
+			witch: ["visite à la sorcière", "visites à la sorcière"],
+			doNothing: ["fois où il ne s'est rien passé", "fois où il ne s'est rien passé"],
+			interactOtherPlayers: ["aventurier croisé en chemin", "aventuriers croisés en chemin"]
 		},
 		travels: {
 			before: "Vos bottes ont tenu",
 			after: n => n > 1 ? "trajets" : "trajet",
-			place: (place, n) => `Votre destination favorite : ${place}, ${n} fois.`,
+			place: (place, n) => `Votre destination favorite : ${place}, ${counted("fr", n, "fois", "fois")}.`,
 			places: n => `Lieux différents visités : ${n}.`
 		},
 		fights: {
 			before: "Dans l'arène, vous avez remporté",
-			after: (won, total) => `${won > 1 ? "victoires" : "victoire"} en ${total} combats classés`,
-			attack: (attack, n) => `Votre signature : ${attack}, lancée ${n} fois.`
+			after: (won, total) => `${formOf("fr", won, ["victoire", "victoires"])} en ${counted("fr", total, "combat classé", "combats classés")}`,
+			attack: (attack, n) => `Votre signature : ${attack}, lancée ${counted("fr", n, "fois", "fois")}.`
 		},
 		monsters: {
 			before: "Sur les îles, vous avez vaincu",
 			after: n => n > 1 ? "monstres" : "monstre",
-			favourite: (monster, n) => `Votre victime préférée : ${monster}, ${n} fois.`
+			favourite: (monster, n) => `Votre victime préférée : ${monster}, ${counted("fr", n, "fois", "fois")}.`
 		},
 		riches: {
 			before: "Vous avez gagné",
@@ -56,11 +77,11 @@ export const TEXTS = {
 		},
 		life: {
 			title: "Et entre deux aventures",
-			missions: "missions accomplies",
-			expeditions: "expéditions réussies avec votre familier",
-			cooked: "recettes réussies",
-			pets: "nouveaux familiers",
-			deaths: "morts, sans gravité",
+			missions: ["mission accomplie", "missions accomplies"],
+			expeditions: ["expédition réussie avec votre familier", "expéditions réussies avec votre familier"],
+			cooked: ["recette réussie", "recettes réussies"],
+			pets: ["nouveau familier", "nouveaux familiers"],
+			deaths: ["mort, sans gravité", "morts, sans gravité"],
 			pet: (pet, name) => name ? `À vos côtés aujourd'hui : ${name} (${pet}).` : `À vos côtés aujourd'hui : ${pet}.`
 		},
 		exploits: {
@@ -141,14 +162,14 @@ export const TEXTS = {
 			message: "Mon année 2026 dans le royaume de Crownicles 👑\nDécouvrir le jeu : https://crownicles.com\nVoir votre rétrospective : https://crownicles.com/retro/",
 			address: "crownicles.com",
 			stats: {
-				days: "jours de jeu",
-				points: "points gagnés",
-				travels: "trajets",
-				events: "événements",
-				fights: "victoires en arène",
-				monsters: "monstres vaincus",
-				missions: "missions",
-				expeditions: "expéditions"
+				days: ["jour de jeu", "jours de jeu"],
+				points: ["point gagné", "points gagnés"],
+				travels: ["trajet", "trajets"],
+				events: ["événement", "événements"],
+				fights: ["victoire en arène", "victoires en arène"],
+				monsters: ["monstre vaincu", "monstres vaincus"],
+				missions: ["mission", "missions"],
+				expeditions: ["expédition", "expéditions"]
 			}
 		}
 	},
@@ -157,8 +178,12 @@ export const TEXTS = {
 		months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
 		errors: {
 			login: "Signing in with Discord did not work. Try again.",
-			network: "The archives of the kingdom are not answering. Try again in a few minutes.",
-			empty: name => `${name}, no 2026 adventure is linked to this Discord account.`
+			network: "The archives of the kingdom are not answering. Try again in a few minutes."
+		},
+		empty: {
+			title: name => `${name}, your legend is yet to be written`,
+			text: "No adventure in 2026 with this Discord account. The kingdom awaits: Crownicles is a free medieval adventure game where you make the choices.",
+			otherAccount: "Did you play with another account? Sign out, then switch accounts on Discord."
 		},
 		logout: "Sign out",
 		demoName: "Example adventurer",
@@ -176,26 +201,26 @@ export const TEXTS = {
 		events: {
 			before: "Fate came looking for you",
 			after: "times",
-			detail: (events, encounters) => `${events} big events and ${encounters} small encounters.`,
-			witch: "visits to the witch",
-			doNothing: "times nothing happened at all",
-			interactOtherPlayers: "adventurers met on the way"
+			detail: (events, encounters) => `${counted("en", events, "big event", "big events")} and ${counted("en", encounters, "small encounter", "small encounters")}.`,
+			witch: ["visit to the witch", "visits to the witch"],
+			doNothing: ["time nothing happened at all", "times nothing happened at all"],
+			interactOtherPlayers: ["adventurer met on the way", "adventurers met on the way"]
 		},
 		travels: {
 			before: "Your boots survived",
 			after: n => n > 1 ? "journeys" : "journey",
-			place: (place, n) => `Your favourite destination: ${place}, ${n} times.`,
+			place: (place, n) => `Your favourite destination: ${place}, ${counted("en", n, "time", "times")}.`,
 			places: n => `Different places visited: ${n}.`
 		},
 		fights: {
 			before: "In the arena, you claimed",
-			after: (won, total) => `${won > 1 ? "victories" : "victory"} in ${total} ranked fights`,
-			attack: (attack, n) => `Your signature move: ${attack}, used ${n} times.`
+			after: (won, total) => `${formOf("en", won, ["victory", "victories"])} in ${counted("en", total, "ranked fight", "ranked fights")}`,
+			attack: (attack, n) => `Your signature move: ${attack}, used ${counted("en", n, "time", "times")}.`
 		},
 		monsters: {
 			before: "On the islands, you defeated",
 			after: n => n > 1 ? "monsters" : "monster",
-			favourite: (monster, n) => `Your favourite victim: ${monster}, ${n} times.`
+			favourite: (monster, n) => `Your favourite victim: ${monster}, ${counted("en", n, "time", "times")}.`
 		},
 		riches: {
 			before: "You earned",
@@ -205,11 +230,11 @@ export const TEXTS = {
 		},
 		life: {
 			title: "And between two adventures",
-			missions: "missions completed",
-			expeditions: "successful expeditions with your pet",
-			cooked: "recipes that worked out",
-			pets: "new pets",
-			deaths: "deaths, nothing serious",
+			missions: ["mission completed", "missions completed"],
+			expeditions: ["successful expedition with your pet", "successful expeditions with your pet"],
+			cooked: ["recipe that worked out", "recipes that worked out"],
+			pets: ["new pet", "new pets"],
+			deaths: ["death, nothing serious", "deaths, nothing serious"],
 			pet: (pet, name) => name ? `By your side today: ${name} (${pet}).` : `By your side today: ${pet}.`
 		},
 		exploits: {
@@ -290,14 +315,14 @@ export const TEXTS = {
 			message: "My 2026 in the kingdom of Crownicles 👑\nDiscover the game: https://crownicles.com/en/\nSee your own retrospective: https://crownicles.com/en/retro/",
 			address: "crownicles.com",
 			stats: {
-				days: "days played",
-				points: "points earned",
-				travels: "journeys",
-				events: "events",
-				fights: "arena victories",
-				monsters: "monsters defeated",
-				missions: "missions",
-				expeditions: "expeditions"
+				days: ["day played", "days played"],
+				points: ["point earned", "points earned"],
+				travels: ["journey", "journeys"],
+				events: ["event", "events"],
+				fights: ["arena victory", "arena victories"],
+				monsters: ["monster defeated", "monsters defeated"],
+				missions: ["mission", "missions"],
+				expeditions: ["expedition", "expeditions"]
 			}
 		}
 	}

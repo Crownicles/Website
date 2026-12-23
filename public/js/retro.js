@@ -1,4 +1,6 @@
-import { TEXTS } from "./retro-texts.js";
+import {
+	TEXTS, formOf
+} from "./retro-texts.js";
 import { element } from "./retro-dom.js";
 import { explorer } from "./retro-explorer.js";
 import {
@@ -40,7 +42,7 @@ function badge(percent) {
 function list(entries) {
 	return element("ul", { className: "retro-story__list" }, ...entries
 		.filter(([value]) => value > 0)
-		.map(([value, label]) => element("li", {}, element("b", { textContent: format(value) }), element("span", { textContent: label }))));
+		.map(([value, forms]) => element("li", {}, element("b", { textContent: format(value) }), element("span", { textContent: formOf(lang, value, forms) }))));
 }
 
 function monthsChart(months) {
@@ -113,7 +115,7 @@ function chapters({ name, retro, names }) {
 			tone: "plum",
 			content: () => [
 				element("h2", { textContent: t.events.before }), figure(retro.events + retro.encounters), element("h2", { textContent: t.events.after }),
-				paragraph(t.events.detail(format(retro.events), format(retro.encounters))),
+				paragraph(t.events.detail(retro.events, retro.encounters)),
 				list(["witch", "doNothing", "interactOtherPlayers"].map(key => [retro.anecdotes[key] ?? 0, t.events[key]]))
 			]
 		},
@@ -121,15 +123,15 @@ function chapters({ name, retro, names }) {
 			tone: "forest",
 			content: () => [
 				element("h2", { textContent: t.travels.before }), figure(retro.travels), element("h2", { textContent: t.travels.after(retro.travels) }), badge(top.travels),
-				paragraph(names.places[place.id] ? t.travels.place(names.places[place.id], format(place.count)) : ""),
+				paragraph(names.places[place.id] ? t.travels.place(names.places[place.id], place.count) : ""),
 				paragraph(t.travels.places(retro.places)), illustration("squire")
 			]
 		},
 		fights.won > 0 && {
 			tone: "clay",
 			content: () => [
-				element("h2", { textContent: t.fights.before }), figure(fights.won), element("h2", { textContent: t.fights.after(fights.won, format(fights.total)) }), badge(top.fights),
-				paragraph(fights.attack && names.attacks[fights.attack.id] ? t.fights.attack(names.attacks[fights.attack.id], format(fights.attack.count)) : ""),
+				element("h2", { textContent: t.fights.before }), figure(fights.won), element("h2", { textContent: t.fights.after(fights.won, fights.total) }), badge(top.fights),
+				paragraph(fights.attack && names.attacks[fights.attack.id] ? t.fights.attack(names.attacks[fights.attack.id], fights.attack.count) : ""),
 				illustration("soldier")
 			]
 		},
@@ -137,7 +139,7 @@ function chapters({ name, retro, names }) {
 			tone: "ink",
 			content: () => [
 				element("h2", { textContent: t.monsters.before }), figure(monsters.won), element("h2", { textContent: t.monsters.after(monsters.won) }), badge(top.monsters),
-				paragraph(names.monsters[monsters.favourite.id] ? t.monsters.favourite(names.monsters[monsters.favourite.id], format(monsters.favourite.count)) : ""),
+				paragraph(names.monsters[monsters.favourite.id] ? t.monsters.favourite(names.monsters[monsters.favourite.id], monsters.favourite.count) : ""),
 				illustration("guard")
 			]
 		},
@@ -176,7 +178,7 @@ function cardStats(retro) {
 	};
 	return Object.entries(values)
 		.filter(([, value]) => value > 0)
-		.map(([key, value]) => ({ figure: format(value), label: t.share.stats[key] }));
+		.map(([key, value]) => ({ figure: format(value), label: formOf(lang, value, t.share.stats[key]) }));
 }
 
 let avatarSource = null;
@@ -386,7 +388,7 @@ async function open(name, retro, { withStory, lastAction }) {
 	const names = await loadJson(`${base}data/retro-names-${lang}.json`);
 	pages = chapters({ name, retro, names });
 	board.replaceChildren(explorer({
-		name, retro, names, t, format, dayName,
+		name, retro, names, t, format, dayName, wordFor: (n, forms) => formOf(lang, n, forms),
 		exploits: exploitTexts(retro, names),
 		title: t.title.names[retro.title],
 		actions: [pill(t.explorer.share, () => openStory(pages.length - 1), false), pill(t.explorer.replay, () => openStory(0)), lastAction]
@@ -405,6 +407,16 @@ async function openDemo() {
 		withStory: true,
 		lastAction: element("a", { className: "btn retro__secondary", href: login.href, textContent: t.explorer.login })
 	});
+}
+
+/** Someone without an adventure this year is offered the game, instead of an empty page. */
+function inviteToPlay(name) {
+	const discover = document.querySelector("[data-retro-discover]");
+	root.querySelector("h1").textContent = t.empty.title(name);
+	root.querySelector("[data-retro-text]").textContent = t.empty.text;
+	root.querySelector("[data-retro-privacy]").textContent = t.empty.otherAccount;
+	actions.replaceChildren(...discover.querySelectorAll("a"), pill(t.logout, logout));
+	discover.hidden = true;
 }
 
 async function welcome() {
@@ -426,8 +438,7 @@ async function welcome() {
 	}
 	const { name, avatar, retro } = await response.json();
 	if (!retro) {
-		tell(t.errors.empty(name));
-		actions.replaceChildren(pill(t.logout, logout));
+		inviteToPlay(name);
 		return;
 	}
 	avatarSource = avatar ? "/api/retro/avatar" : null;
