@@ -1,0 +1,35 @@
+name = "crownicles-launch"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+workers_dev = false
+routes = [{ pattern = "crownicles.com/api/launch", zone_name = "crownicles.com" }]
+
+# Created with `--jurisdiction eu`: the addresses are stored in the European Union
+[[d1_databases]]
+binding = "DB"
+database_name = "crownicles-launch"
+database_id = "TO_FILL"
+
+# Five tries a minute for one visitor
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "7001"
+simple = { limit = 5, period = 60 }
+
+# Local: also serves the built site, so page and API share one origin as they do in production
+[env.dev]
+workers_dev = false
+routes = []
+
+[env.dev.assets]
+directory = "../_site"
+
+[[env.dev.d1_databases]]
+binding = "DB"
+database_name = "crownicles-launch"
+database_id = "local"
+
+[[env.dev.ratelimits]]
+name = "LIMITER"
+namespace_id = "7001"
+simple = { limit = 5, period = 60 }

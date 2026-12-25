@@ -33,6 +33,7 @@ plugins:
 exclude:
   - Gemfile
   - Gemfile.lock
+  - launch-worker
   - node_modules
   - retro-worker
   - vendor/bundle/
