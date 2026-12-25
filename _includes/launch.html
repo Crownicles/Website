@@ -1,0 +1,12 @@
+<form class="launch" data-launch data-lang="{{ lang }}" novalidate>
+  <label class="launch__title" for="launch-email">{{ t.launch.title }}</label>
+  <div class="launch__row">
+    <input class="launch__input" id="launch-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="{{ t.launch.placeholder }}" required aria-describedby="launch-note launch-status">
+    <button class="btn" type="submit">{{ t.launch.button }}</button>
+  </div>
+  <div class="launch__trap" aria-hidden="true"><input name="website" type="text" tabindex="-1" autocomplete="off"></div>
+  <p class="launch__status" id="launch-status" role="status" data-launch-status></p>
+  <p class="launch__note" id="launch-note">{{ t.launch.note }} <a href="{{ t.launch.privacy_url | relative_url }}">{{ t.launch.privacy }}</a></p>
+  <script type="application/json" data-launch-texts>{{ t.launch.messages | jsonify }}</script>
+</form>
+<script src="{{ '/public/js/launch.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

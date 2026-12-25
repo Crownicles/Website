@@ -19,6 +19,18 @@ fr:
     discord_name: Discord
   hero:
     title: Un jeu d'aventure médiéval, sur mobile et Discord.
+  launch:
+    title: Recevoir un e-mail à la sortie sur mobile
+    placeholder: Votre adresse e-mail
+    button: Me prévenir
+    note: Un seul e-mail, le jour de la sortie. Votre adresse est ensuite effacée.
+    privacy: En savoir plus
+    privacy_url: /confidentialite/#sortie
+    messages:
+      done: C'est noté ! On vous écrit dès que Crownicles sort sur mobile.
+      invalidEmail: Cette adresse e-mail semble incomplète.
+      tooMany: Trop d'essais à la suite. Réessayez dans une minute.
+      server: Votre adresse n'a pas pu être enregistrée. Réessayez dans un instant.
   retro:
     url: /retro/
     title: Votre rétrospective 2026 est arrivée
@@ -208,6 +220,18 @@ en:
     discord_name: Discord
   hero:
     title: A medieval adventure game, on mobile and Discord.
+  launch:
+    title: Get an email when the mobile app is out
+    placeholder: Your email address
+    button: Tell me
+    note: One single email, on release day. Your address is then erased.
+    privacy: Learn more
+    privacy_url: /privacy/#release
+    messages:
+      done: All set! We'll write to you as soon as Crownicles is out on mobile.
+      invalidEmail: This email address looks incomplete.
+      tooMany: Too many tries in a row. Try again in a minute.
+      server: Your address could not be saved. Try again in a moment.
   retro:
     url: /en/retro/
     title: Your 2026 in review is here

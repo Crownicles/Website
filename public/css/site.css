@@ -372,6 +372,102 @@ a {
 	text-align: center;
 }
 
+/* The address left to be told of the release, under the stores where the app is still to come. */
+.launch {
+	max-width: 460px;
+	margin: 28px auto 0;
+}
+
+.launch__title {
+	display: block;
+	margin-bottom: 10px;
+	font-weight: 600;
+}
+
+.launch__row {
+	display: flex;
+	gap: 8px;
+}
+
+.launch__input {
+	flex: 1;
+	min-width: 0;
+	min-height: 52px;
+	padding: 12px 20px;
+	border: 1px solid var(--line);
+	border-radius: var(--pill);
+	background: var(--paper);
+	color: var(--ink);
+	font: inherit;
+
+	/* Any smaller, and iOS zooms the page in when the field is touched. */
+	font-size: 16px;
+}
+
+.launch__input::placeholder {
+	color: var(--muted);
+}
+
+.launch__input[aria-invalid] {
+	border-color: var(--red);
+}
+
+.launch__row .btn {
+	flex: none;
+}
+
+.launch__row .btn:disabled {
+	opacity: 0.5;
+	cursor: default;
+}
+
+/* Out of sight for people, not for the robots that fill in every field. */
+.launch__trap {
+	position: absolute;
+	left: -9999px;
+}
+
+.launch__status:empty {
+	display: none;
+}
+
+.launch__status {
+	margin: 10px 0 0;
+	font-weight: 600;
+}
+
+.launch__status--error {
+	color: var(--red);
+	font-size: 14px;
+	font-weight: 500;
+}
+
+.launch__note {
+	margin: 10px 0 0;
+	color: var(--muted);
+	font-size: 13px;
+}
+
+.launch__note a {
+	white-space: nowrap;
+}
+
+.launch--done .launch__title,
+.launch--done .launch__row,
+.launch--done .launch__note {
+	display: none;
+}
+
+@media (max-width: 440px) {
+	.launch__row {
+		flex-direction: column;
+	}
+
+	.launch__row .btn {
+		justify-content: center;
+	}
+}
+
 /* The year in review, announced under the play buttons in the donation banner's colours. */
 .retro-banner {
 	display: flex;

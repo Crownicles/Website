@@ -19,6 +19,7 @@
   <div class="wrap">
     <p class="title">{{ t.hero.title }}</p>
     {% include stores.html %}
+    {% include launch.html %}
     {%- assign herald = site.data.art.herald %}
     <a class="retro-banner" href="{{ t.retro.url | relative_url }}">
       <img class="retro-banner__art" src="{{ '/public/ressources/art/herald.webp' | relative_url }}" alt="" width="{{ herald[0] }}" height="{{ herald[1] }}" decoding="async">
