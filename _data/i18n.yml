@@ -103,6 +103,9 @@ fr:
     deletion: Supprimer mon compte
     deletion_url: /suppression-compte/
     credits: Illustration macrovector (Freepik) · Emoji Twemoji (CC-BY 4.0)
+    same_maker: "Du même créateur :"
+    progressbar: "ProgressBar, un casse-tête à résoudre avec les mains"
+    progressbar_url: https://progressbar.bastlast.com/fr/
   demo_ui:
     hero: Voyageur
     level: Niveau 12
@@ -304,6 +307,9 @@ en:
     deletion: Delete my account
     deletion_url: /account-deletion/
     credits: Illustration by macrovector (Freepik) · Twemoji emoji (CC-BY 4.0)
+    same_maker: "From the same maker:"
+    progressbar: "ProgressBar, a hands-on puzzle game"
+    progressbar_url: https://progressbar.bastlast.com/
   demo_ui:
     hero: Traveller
     level: Level 12
