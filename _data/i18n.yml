@@ -4,8 +4,8 @@ fr:
   other_lang: en
   other_lang_label: EN
   other_lang_name: English
-  meta_title: Crownicles · Jeu de rôle médiéval sur Discord et mobile
-  meta_description: RPG textuel médiéval gratuit et open source, jouable avec un bot Discord et bientôt sur mobile. Votre personnage voyage, vous faites les choix.
+  meta_title: Crownicles · Bot RPG Discord et jeu de rôle médiéval mobile
+  meta_description: Bot RPG Discord gratuit et open source, et bientôt une app mobile. Un jeu de rôle textuel médiéval où votre personnage voyage et où vous faites les choix.
   download: Jouer
   theme:
     to_dark: Passer en thème Nuit
@@ -96,6 +96,8 @@ fr:
     donate_url: /faire-un-don/
     help: Aide
     add_bot: Ajouter le bot Discord
+    bot_page: Bot RPG Discord
+    bot_page_url: /bot-rpg-discord/
     privacy: Confidentialité
     privacy_url: /confidentialite/
     terms: Conditions
@@ -208,8 +210,8 @@ en:
   other_lang: fr
   other_lang_label: FR
   other_lang_name: Français
-  meta_title: Crownicles · Medieval RPG on Discord and mobile
-  meta_description: A free, open-source medieval text RPG, played through a Discord bot and soon on mobile. Your character travels, you make the choices.
+  meta_title: Crownicles · Discord RPG bot and medieval mobile RPG
+  meta_description: A free, open-source Discord RPG bot, and soon a mobile app. A medieval text RPG where your character travels and you make the choices.
   download: Play
   theme:
     to_dark: Switch to the Night theme
@@ -300,6 +302,8 @@ en:
     donate_url: /donate/
     help: Help
     add_bot: Add the Discord bot
+    bot_page: Discord RPG bot
+    bot_page_url: /en/discord-rpg-bot/
     privacy: Privacy
     privacy_url: /privacy/
     terms: Terms

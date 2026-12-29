@@ -1,0 +1,110 @@
+{%- assign lang = page.lang | default: "en" -%}
+{%- assign t = site.data.i18n[lang] -%}
+{%- assign b = site.data.bot[lang] -%}
+<section class="donate-hero">
+  <div class="wrap donate-hero__inner">
+    <div>
+      <p class="donate-banner__eyebrow">{{ b.eyebrow }}</p>
+      <h1>{{ b.title }}</h1>
+      <p>{{ b.text }}</p>
+      <div class="buttons buttons--start">
+        <a class="btn btn--light" href="{{ site.bot_invite_url }}" rel="noopener" target="_blank">{% include icon.html name="discord" size=20 %}{{ b.add }}</a>
+        <a class="btn btn--ghost" href="#demo">{{ b.try }}</a>
+      </div>
+    </div>
+    <img src="{{ '/public/ressources/art/king-throne.webp' | relative_url }}" alt="" width="443" height="520">
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2 class="title">{{ b.demo_title }}</h2>
+    <p class="subtitle bot-demo-text">{{ b.demo_text }}</p>
+  </div>
+</section>
+{% include demo.html %}
+
+<section class="block">
+  <div class="wrap">
+    <h2 class="title">{{ b.steps_title }}</h2>
+    <ol class="bot-cards bot-cards--steps">
+      {%- for step in b.steps %}
+      <li class="bot-card">
+        <h3>{{ step.title }}</h3>
+        <p>{{ step.text }}</p>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2 class="title">{{ b.play_title }}</h2>
+    <div class="facts">
+      {%- for card in b.cards %}
+      <article class="fact">
+        {%- assign art_size = site.data.art[card.art] %}
+        <img class="fact__art" src="{{ '/public/ressources/art/' | append: card.art | append: '.webp' | relative_url }}" alt="" width="{{ art_size[0] }}" height="{{ art_size[1] }}" loading="lazy" decoding="async">
+        <h3 class="fact__head"><span class="fact__figure bot-figure">{{ card.figure }}</span> <span class="fact__title">{{ card.title }}</span></h3>
+        <p class="fact__text">{{ card.text }}</p>
+        <a class="fact__link" href="{{ card.url }}" rel="noopener" target="_blank">{{ card.link }} →</a>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2 class="title">{{ b.servers_title }}</h2>
+    <ul class="bot-cards">
+      {%- for server in b.servers %}
+      <li class="bot-card">
+        <h3>{{ server.title }}</h3>
+        <p>{{ server.text }}</p>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2 class="title">{{ b.faq_title }}</h2>
+    <div class="bot-faq">
+      {%- for item in b.faq %}
+      <details{% if forloop.first %} open{% endif %}>
+        <summary>{{ item.q }}</summary>
+        <p>{{ item.a }}</p>
+      </details>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2 class="title">{{ b.end_title }}</h2>
+    <p class="subtitle">{{ b.end_text }}</p>
+    <div class="buttons">
+      <a class="btn" href="{{ site.bot_invite_url }}" rel="noopener" target="_blank">{% include icon.html name="discord" size=20 %}{{ b.add }}</a>
+      <a class="btn btn--secondary" href="{{ b.guide_url }}" rel="noopener" target="_blank">{{ b.guide }}</a>
+    </div>
+  </div>
+</section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "url": "{{ page.url | absolute_url }}",
+  "inLanguage": "{{ lang }}",
+  "about": { "@id": "{{ site.url }}/#game" },
+  "mainEntity": [
+    {%- for item in b.faq %}
+    { "@type": "Question", "name": {{ item.q | jsonify }}, "acceptedAnswer": { "@type": "Answer", "text": {{ item.a | jsonify }} } }{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  ]
+}
+</script>

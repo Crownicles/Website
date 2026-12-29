@@ -96,4 +96,20 @@
       <changefreq>MONTHLY</changefreq>
       <priority>0.8</priority>
 </url>
+<url>
+      <loc>https://crownicles.com/bot-rpg-discord/</loc>
+      <xhtml:link rel="alternate" hreflang="fr" href="https://crownicles.com/bot-rpg-discord/"/>
+      <xhtml:link rel="alternate" hreflang="en" href="https://crownicles.com/en/discord-rpg-bot/"/>
+      <lastmod>2026-12-29</lastmod>
+      <changefreq>MONTHLY</changefreq>
+      <priority>0.9</priority>
+</url>
+<url>
+      <loc>https://crownicles.com/en/discord-rpg-bot/</loc>
+      <xhtml:link rel="alternate" hreflang="fr" href="https://crownicles.com/bot-rpg-discord/"/>
+      <xhtml:link rel="alternate" hreflang="en" href="https://crownicles.com/en/discord-rpg-bot/"/>
+      <lastmod>2026-12-29</lastmod>
+      <changefreq>MONTHLY</changefreq>
+      <priority>0.9</priority>
+</url>
 </urlset>
