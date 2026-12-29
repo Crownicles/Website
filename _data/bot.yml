@@ -1,0 +1,142 @@
+# The page for those who look for an RPG bot without knowing Crownicles yet, see _includes/bot.html.
+fr:
+  eyebrow: Bot Discord gratuit
+  title: Un bot RPG médiéval pour votre serveur Discord
+  text: Votre personnage parcourt le royaume tout seul. Quelques heures plus tard, un rapport raconte ce qui lui arrive, et vous décidez de la suite.
+  add: Ajouter à Discord
+  try: Essayer sans l'installer
+  demo_title: Essayez tout de suite
+  demo_text: Une histoire tirée du jeu, montrée ici comme dans la future app mobile. Sur Discord, elle se joue dans votre salon.
+  steps_title: Trois étapes pour commencer
+  steps:
+    - title: Ajoutez le bot
+      text: Choisissez votre serveur et validez. Il ne demande aucun droit d'administrateur.
+    - title: Tapez <code>/rapport</code>
+      text: Votre aventure commence, et le jeu vous guide pas à pas.
+    - title: Revenez plus tard
+      text: Votre personnage voyage pendant que vous faites autre chose.
+  play_title: Ce qui vous attend
+  cards:
+    - figure: "55"
+      title: lieux à parcourir
+      text: Et trois îles mystérieuses à explorer dès le niveau 20.
+      link: Voir la carte et les lieux
+      url: https://guide.crownicles.com/notions-principale/carte-et-lieux
+      art: guard
+    - figure: Duels
+      title: contre les autres joueurs
+      text: Choisissez une classe, montez dans les ligues et grimpez au classement.
+      link: Comprendre les combats
+      url: https://guide.crownicles.com/notions-principale/combats
+      art: squire
+    - figure: "100+"
+      title: familiers à adopter
+      text: Ils voyagent avec vous, se battent à vos côtés et boudent si vous les oubliez.
+      link: Découvrir les familiers
+      url: https://guide.crownicles.com/notions-principale/familiers
+      art: king
+    - figure: Guildes
+      title: à créer ou à rejoindre
+      text: Réunissez vos amis, à partir du niveau 10, et profitez de bonus chaque jour.
+      link: Tout sur les guildes
+      url: https://guide.crownicles.com/notions-principale/guildes
+      art: lady
+  servers_title: Pour quel serveur ?
+  servers:
+    - title: Entre amis
+      text: Comparez vos aventures et fondez votre guilde.
+    - title: Une communauté
+      text: Chacun joue à son rythme, en quelques instants, sans se donner rendez-vous.
+    - title: Un serveur trop calme
+      text: Les rapports font naître des histoires à raconter dans le salon.
+  faq_title: Questions fréquentes
+  faq:
+    - q: Le bot est-il vraiment gratuit ?
+      a: Oui, et sans publicité. Le jeu vit grâce aux dons de ses joueurs.
+    - q: Quelles permissions demande-t-il ?
+      a: Envoyer des messages, y compris dans les fils, intégrer des liens, ajouter des réactions et utiliser des émojis externes. Il ne demande pas les droits d'administrateur.
+    - q: Crownicles est-il en français ?
+      a: Oui. Il existe aussi en anglais, en allemand, en espagnol, en italien et en portugais. Chaque joueur choisit sa langue avec la commande /langage.
+    - q: Faut-il rester connecté pour jouer ?
+      a: Non. Votre personnage voyage sans vous. Il suffit de revenir de temps en temps pour lire un rapport et faire un choix.
+    - q: Peut-on jouer sur mobile ?
+      a: Oui, avec l'application Discord. Une app Crownicles pour Android et iPhone est aussi en préparation.
+    - q: Crownicles et DraftBot, c'est le même bot ?
+      a: Oui. Crownicles, anciennement DraftBot, a changé de nom. C'est le même jeu.
+    - q: Le code est-il public ?
+      a: Oui, Crownicles est open source et ses histoires sont écrites par les joueurs.
+  end_title: Le roi vous attend.
+  end_text: Ajoutez Crownicles à votre serveur et tapez /rapport.
+  guide: Lire le guide du joueur
+  guide_url: https://guide.crownicles.com/bien-commencer-votre-aventure/commencer-votre-aventure
+
+en:
+  eyebrow: Free Discord bot
+  title: A medieval RPG bot for your Discord server
+  text: Your character travels the kingdom on their own. A few hours later, a report tells what happened, and you decide what comes next.
+  add: Add to Discord
+  try: Try it without installing
+  demo_title: Try it right now
+  demo_text: A story from the game, shown here as in the coming mobile app. On Discord, it is played in your channel.
+  steps_title: Three steps to begin
+  steps:
+    - title: Add the bot
+      text: Pick your server and confirm. It never asks for administrator rights.
+    - title: Type <code>/report</code>
+      text: Your adventure begins, and the game guides you step by step.
+    - title: Come back later
+      text: Your character travels while you do something else.
+  play_title: What awaits you
+  cards:
+    - figure: "55"
+      title: places to travel
+      text: And three mysterious islands to explore from level 20.
+      link: See the map and places
+      url: https://guide.crownicles.com/en/notions-principale/map
+      art: guard
+    - figure: Duels
+      title: against other players
+      text: Choose a class, rise through the leagues and climb the leaderboard.
+      link: How fights work
+      url: https://guide.crownicles.com/en/notions-principale/combats
+      art: squire
+    - figure: "100+"
+      title: pets to adopt
+      text: They travel with you, fight by your side and sulk if you forget them.
+      link: Meet the pets
+      url: https://guide.crownicles.com/en/notions-principale/pets
+      art: king
+    - figure: Guilds
+      title: to create or join
+      text: Gather your friends, from level 10, and enjoy bonuses every day.
+      link: All about guilds
+      url: https://guide.crownicles.com/en/notions-principale/guildes
+      art: lady
+  servers_title: For which server?
+  servers:
+    - title: A group of friends
+      text: Compare your adventures and found your own guild.
+    - title: A community
+      text: Everyone plays at their own pace, in a few moments, with no need to meet up.
+    - title: A server gone quiet
+      text: Reports bring stories worth telling in the channel.
+  faq_title: Frequently asked questions
+  faq:
+    - q: Is the bot really free?
+      a: Yes, and with no ads. The game runs on its players' donations.
+    - q: Which permissions does it ask for?
+      a: To send messages, threads included, embed links, add reactions and use external emoji. It does not ask for administrator rights.
+    - q: Which languages is it in?
+      a: English, French, German, Spanish, Italian and Portuguese. Each player picks theirs with the /language command.
+    - q: Do I have to stay online to play?
+      a: No. Your character travels without you. Just come back from time to time to read a report and make a choice.
+    - q: Can I play on mobile?
+      a: Yes, with the Discord app. A Crownicles app for Android and iPhone is also on its way.
+    - q: Are Crownicles and DraftBot the same bot?
+      a: Yes. Crownicles, formerly DraftBot, changed its name. It is the same game.
+    - q: Is the code public?
+      a: Yes, Crownicles is open source and its stories are written by players.
+  end_title: The king is waiting.
+  end_text: Add Crownicles to your server and type /report.
+  guide: Read the player's guide
+  guide_url: https://guide.crownicles.com/en/bien-commencer-votre-aventure/start-youre-adventure
