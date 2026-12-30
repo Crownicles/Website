@@ -18,7 +18,7 @@ fr:
     discord_caption: Jouer sur
     discord_name: Discord
   hero:
-    title: Un jeu d'aventure médiéval, sur mobile et Discord.
+    title: Un RPG textuel médiéval, sur mobile et Discord.
   launch:
     title: Recevoir un e-mail à la sortie sur mobile
     placeholder: Votre adresse e-mail
@@ -98,6 +98,8 @@ fr:
     add_bot: Ajouter le bot Discord
     bot_page: Bot RPG Discord
     bot_page_url: /bot-rpg-discord/
+    text_rpg_page: RPG textuel
+    text_rpg_page_url: /rpg-textuel/
     privacy: Confidentialité
     privacy_url: /confidentialite/
     terms: Conditions
@@ -224,7 +226,7 @@ en:
     discord_caption: Play on
     discord_name: Discord
   hero:
-    title: A medieval adventure game, on mobile and Discord.
+    title: A medieval text RPG, on mobile and Discord.
   launch:
     title: Get an email when the mobile app is out
     placeholder: Your email address
@@ -304,6 +306,8 @@ en:
     add_bot: Add the Discord bot
     bot_page: Discord RPG bot
     bot_page_url: /en/discord-rpg-bot/
+    text_rpg_page: Text RPG
+    text_rpg_page_url: /en/text-rpg/
     privacy: Privacy
     privacy_url: /privacy/
     terms: Terms

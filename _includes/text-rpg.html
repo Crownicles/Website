@@ -1,0 +1,82 @@
+{%- assign lang = page.lang | default: "en" -%}
+{%- assign t = site.data.i18n[lang] -%}
+{%- assign r = site.data.text_rpg[lang] -%}
+{%- assign king = site.data.art.king -%}
+<section class="donate-hero">
+  <div class="wrap donate-hero__inner">
+    <div>
+      <p class="donate-banner__eyebrow">{{ r.eyebrow }}</p>
+      <h1>{{ r.title }}</h1>
+      <p>{{ r.text }}</p>
+      <div class="buttons buttons--start">
+        <a class="btn btn--light" href="{{ site.discord_url }}" rel="noopener" target="_blank">{% include icon.html name="discord" size=20 %}{{ r.play }}</a>
+        <a class="btn btn--ghost" href="#tales">{{ r.try }}</a>
+      </div>
+    </div>
+    <img src="{{ '/public/ressources/art/king.webp' | relative_url }}" alt="" width="{{ king[0] }}" height="{{ king[1] }}">
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2 class="title">{{ r.what_title }}</h2>
+    <div class="prose">
+      {%- for paragraph in r.what %}
+      <p>{{ paragraph }}</p>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="block" id="tales">
+  <div class="wrap">
+    <h2 class="title">{{ r.tales_title }}</h2>
+    <p class="subtitle">{{ r.tales_text }}</p>
+    <div class="bot-cards">
+      {%- for tale in r.tales %}
+      <article class="bot-card">
+        <h3>{{ tale.title }}</h3>
+        <p>{{ tale.text }}</p>
+        <ul class="tale-choices">
+          {%- for choice in tale.choices %}
+          <li>{{ choice }}</li>
+          {%- endfor %}
+        </ul>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2 class="title">{{ r.demo_title }}</h2>
+    <p class="subtitle bot-demo-text">{{ r.demo_text }}</p>
+  </div>
+</section>
+{% include demo.html %}
+
+<section class="block">
+  <div class="wrap">
+    <h2 class="title">{{ r.why_title }}</h2>
+    <ul class="bot-cards">
+      {%- for reason in r.why %}
+      <li class="bot-card">
+        <h3>{{ reason.title }}</h3>
+        <p>{{ reason.text }}</p>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+{% include faq.html title=r.faq_title items=r.faq %}
+
+<section class="block">
+  <div class="wrap">
+    <h2 class="title">{{ r.end_title }}</h2>
+    <p class="subtitle">{{ r.end_text }}</p>
+    {% include stores.html %}
+    <p class="end-link"><a class="fact__link" href="{{ t.footer.bot_page_url | relative_url }}">{{ r.bot_link }} →</a></p>
+  </div>
+</section>

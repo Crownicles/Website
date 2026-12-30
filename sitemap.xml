@@ -4,7 +4,7 @@
       <loc>https://crownicles.com/</loc>
       <xhtml:link rel="alternate" hreflang="fr" href="https://crownicles.com/"/>
       <xhtml:link rel="alternate" hreflang="en" href="https://crownicles.com/en/"/>
-      <lastmod>2026-10-16</lastmod>
+      <lastmod>2026-12-30</lastmod>
       <changefreq>MONTHLY</changefreq>
       <priority>1.0</priority>
 </url>
@@ -12,7 +12,7 @@
       <loc>https://crownicles.com/en/</loc>
       <xhtml:link rel="alternate" hreflang="fr" href="https://crownicles.com/"/>
       <xhtml:link rel="alternate" hreflang="en" href="https://crownicles.com/en/"/>
-      <lastmod>2026-10-16</lastmod>
+      <lastmod>2026-12-30</lastmod>
       <changefreq>MONTHLY</changefreq>
       <priority>1.0</priority>
 </url>
@@ -109,6 +109,22 @@
       <xhtml:link rel="alternate" hreflang="fr" href="https://crownicles.com/bot-rpg-discord/"/>
       <xhtml:link rel="alternate" hreflang="en" href="https://crownicles.com/en/discord-rpg-bot/"/>
       <lastmod>2026-12-29</lastmod>
+      <changefreq>MONTHLY</changefreq>
+      <priority>0.9</priority>
+</url>
+<url>
+      <loc>https://crownicles.com/rpg-textuel/</loc>
+      <xhtml:link rel="alternate" hreflang="fr" href="https://crownicles.com/rpg-textuel/"/>
+      <xhtml:link rel="alternate" hreflang="en" href="https://crownicles.com/en/text-rpg/"/>
+      <lastmod>2026-12-30</lastmod>
+      <changefreq>MONTHLY</changefreq>
+      <priority>0.9</priority>
+</url>
+<url>
+      <loc>https://crownicles.com/en/text-rpg/</loc>
+      <xhtml:link rel="alternate" hreflang="fr" href="https://crownicles.com/rpg-textuel/"/>
+      <xhtml:link rel="alternate" hreflang="en" href="https://crownicles.com/en/text-rpg/"/>
+      <lastmod>2026-12-30</lastmod>
       <changefreq>MONTHLY</changefreq>
       <priority>0.9</priority>
 </url>

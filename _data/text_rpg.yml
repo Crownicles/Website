@@ -1,0 +1,113 @@
+# The page for those who look for a text RPG, on Discord or not, see _includes/text-rpg.html.
+# The stories are quoted from the game files: Lang/<lang>/events.json, events 85, 82 and 88.
+fr:
+  eyebrow: Jeu de rôle textuel gratuit
+  title: Un RPG textuel médiéval où chaque choix compte
+  text: Pas de graphismes à charger, pas de partie à lancer. Vous lisez ce qui arrive à votre personnage, vous choisissez, et l'histoire continue.
+  play: Jouer gratuitement
+  try: Lire une première histoire
+  what_title: Un RPG textuel, c'est quoi ?
+  what:
+    - Un RPG textuel est un jeu de rôle qui se joue en lisant. Le jeu décrit une scène, vous décidez de ce que fait votre personnage, et le récit raconte la suite. Comme dans un livre dont vous êtes le héros, l'imagination fait le reste.
+    - Crownicles y ajoute tout ce qui fait un jeu de rôle, comme des niveaux, de l'équipement, des classes, des combats et des guildes. Et vous n'y êtes pas seul, car les autres aventuriers du royaume sont de vrais joueurs.
+  tales_title: Et vous, que feriez-vous ?
+  tales_text: Trois scènes tirées du jeu. Chaque choix a plusieurs issues, bonnes ou mauvaises.
+  tales:
+    - title: Le passage abandonné
+      text: "Alors que vous passez sous une arche naturelle, un claquement métallique vous glace le sang : des chaînes rouillées tombent d'un surplomb et obstruent la sortie. Une silhouette cuirassée surgit sur un promontoire, flanquée de deux archers encapuchonnés. Vous êtes pris au piège."
+      choices:
+        - Forcer les chaînes rouillées pour vous dégager.
+        - Charger l'archer le plus proche.
+    - title: La fissure dans la muraille
+      text: Alors que vous vous approchez de l'imposante muraille entourant la cité royale, vous remarquez qu'une fissure descend le long des murs et mène à une ouverture dans l'édifice. Elle vous semble assez grande pour laisser passer un homme…
+      choices:
+        - Franchir l'ouverture.
+        - Alerter les gardes.
+        - Passer votre chemin.
+    - title: Le scorpion noir
+      text: "Vous vous agenouillez un instant pour reprendre votre souffle, mais un mouvement attire votre regard : un scorpion noir, gros comme un poing, sort lentement de sous une pierre, sa queue arquée luisant à la lumière…"
+      choices:
+        - Tenter de capturer le scorpion.
+        - Tenter d'écraser le scorpion.
+        - Ignorer le scorpion et poursuivre votre route.
+  demo_title: Jouez une histoire entière
+  demo_text: Ici, vos choix ont des conséquences. L'extrait est montré comme dans la future app mobile.
+  why_title: Un jeu qui respecte votre temps
+  why:
+    - title: Quelques instants par jour
+      text: Votre personnage voyage sans vous. Vous revenez quand vous voulez, pour lire un rapport et faire un choix.
+    - title: Gratuit, sans publicité
+      text: Le jeu vit grâce aux dons de ses joueurs, et son code est public.
+    - title: Une aventure qui dure
+      text: Le royaume est ouvert depuis 2018 et s'agrandit encore, avec des histoires écrites par les joueurs.
+  faq_title: Questions fréquentes
+  faq:
+    - q: Où peut-on jouer à Crownicles ?
+      a: Sur Discord, depuis un ordinateur ou un téléphone. Une app pour Android et iPhone est en préparation.
+    - q: Faut-il avoir son propre serveur Discord ?
+      a: Non. Rejoignez le serveur de Crownicles et tapez /rapport pour commencer. Si vous avez un serveur, vous pouvez aussi y ajouter le bot.
+    - q: Faut-il écrire ou jouer un rôle ?
+      a: Non. Vous lisez et vous choisissez parmi les actions proposées. Aucun texte à rédiger.
+    - q: Peut-on jouer seul ?
+      a: Oui. On peut parcourir tout le royaume à son rythme. Les guildes et les combats contre d'autres joueurs sont là pour ceux qui en ont envie.
+    - q: Le jeu est-il en français ?
+      a: Oui, c'est sa langue d'origine. Il existe aussi en anglais, en allemand, en espagnol, en italien et en portugais.
+  end_title: Votre histoire commence ici.
+  end_text: Rejoignez le serveur Discord et tapez /rapport.
+  bot_link: Vous avez un serveur ? Ajoutez-y le bot
+
+en:
+  eyebrow: Free text-based RPG
+  title: A medieval text RPG where every choice matters
+  text: No graphics to load, no match to queue for. You read what happens to your character, you choose, and the story goes on.
+  play: Play for free
+  try: Read a first story
+  what_title: What is a text RPG?
+  what:
+    - A text RPG is a role-playing game you play by reading. The game describes a scene, you decide what your character does, and the story tells what comes of it. As in a choose-your-own-path book, your imagination does the rest.
+    - Crownicles adds all that makes a role-playing game, such as levels, equipment, classes, fights and guilds. And you are not alone, for the other adventurers of the kingdom are real players.
+  tales_title: What would you do?
+  tales_text: Three scenes taken from the game. Each choice has several outcomes, good or bad.
+  tales:
+    - title: The abandoned passage
+      text: "As you pass under a natural arch, a metallic clang sends a chill down your spine: rusty chains fall from an overhang and block the exit. An armored figure emerges onto a promontory, flanked by two hooded archers. You’re trapped."
+      choices:
+        - Break the rusty chains to free yourself.
+        - Charge at the nearest archer.
+    - title: The crack in the wall
+      text: As you approach the imposing wall surrounding the royal city, you notice a crack running down the wall and leading to an opening in the structure. It looks large enough to let a man through…
+      choices:
+        - Cross the opening.
+        - Alert the guards.
+        - Move along.
+    - title: The black scorpion
+      text: "You kneel for a moment to catch your breath, but a movement catches your eye: a black scorpion, as big as a fist, slowly emerges from under a rock, its arched tail glistening in the light…"
+      choices:
+        - Try to catch the scorpion.
+        - Try to crush the scorpion.
+        - Ignore the scorpion and keep going.
+  demo_title: Play a whole story
+  demo_text: Here, your choices have consequences. The scene is shown as in the coming mobile app.
+  why_title: A game that respects your time
+  why:
+    - title: A few moments a day
+      text: Your character travels without you. Come back whenever you like, to read a report and make a choice.
+    - title: Free, with no ads
+      text: The game runs on its players' donations, and its code is public.
+    - title: An adventure that lasts
+      text: The kingdom has been open since 2018 and is still growing, with stories written by players.
+  faq_title: Frequently asked questions
+  faq:
+    - q: Where can I play Crownicles?
+      a: On Discord, from a computer or a phone. An app for Android and iPhone is on its way.
+    - q: Do I need my own Discord server?
+      a: No. Join the Crownicles server and type /report to begin. If you have a server, you can also add the bot to it.
+    - q: Do I have to write or role-play?
+      a: No. You read, then pick one of the actions on offer. There is nothing to write.
+    - q: Can I play alone?
+      a: Yes. You can travel the whole kingdom at your own pace. Guilds and fights against other players are there for those who want them.
+    - q: Which languages is it in?
+      a: English, French, German, Spanish, Italian and Portuguese.
+  end_title: Your story begins here.
+  end_text: Join the Discord server and type /report.
+  bot_link: Do you have a server? Add the bot to it
