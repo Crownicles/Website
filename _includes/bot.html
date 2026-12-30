@@ -69,19 +69,7 @@
   </div>
 </section>
 
-<section class="block">
-  <div class="wrap">
-    <h2 class="title">{{ b.faq_title }}</h2>
-    <div class="bot-faq">
-      {%- for item in b.faq %}
-      <details{% if forloop.first %} open{% endif %}>
-        <summary>{{ item.q }}</summary>
-        <p>{{ item.a }}</p>
-      </details>
-      {%- endfor %}
-    </div>
-  </div>
-</section>
+{% include faq.html title=b.faq_title items=b.faq %}
 
 <section class="block">
   <div class="wrap">
@@ -93,18 +81,3 @@
     </div>
   </div>
 </section>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "url": "{{ page.url | absolute_url }}",
-  "inLanguage": "{{ lang }}",
-  "about": { "@id": "{{ site.url }}/#game" },
-  "mainEntity": [
-    {%- for item in b.faq %}
-    { "@type": "Question", "name": {{ item.q | jsonify }}, "acceptedAnswer": { "@type": "Answer", "text": {{ item.a | jsonify }} } }{% unless forloop.last %},{% endunless %}
-    {%- endfor %}
-  ]
-}
-</script>
